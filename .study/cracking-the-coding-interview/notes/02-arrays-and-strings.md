@@ -72,6 +72,13 @@
 - Book: single pointer + **lookahead** `if (i+1>=len or s[i]!=s[i+1])` — no `i=j` reset, catches last run naturally. Cleaner idiom for run problems.
 - Pattern: **lookahead run-detection** (RLE, compress, grouping).
 
+## 1.3 URLify
+- **In-place string growth → edit BACKWARDS.** Forward editing overwrites unread chars.
+- Two pointers both at end: `i = trueLength-1` reads content, `j = len-1` writes output.
+- Space → write `%20` **reversed** (`0`,`2`,`%`) since filling backwards.
+- Buffer size = **trueLength + 2·spaceCount** (each space adds 2 chars). Oversized buffer → junk at front.
+- O(n) time, O(1) space.
+
 ---
 
 ## Quick lookup
