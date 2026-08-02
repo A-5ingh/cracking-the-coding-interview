@@ -79,6 +79,19 @@
 - Buffer size = **trueLength + 2·spaceCount** (each space adds 2 chars). Oversized buffer → junk at front.
 - O(n) time, O(1) space.
 
+## Matrix basics (Python)
+- `m[r][c]` = row r, col c. `len(m)` = rows, `len(m[0])` = cols.
+- Column: fix c, vary r.
+- **Init trap:** `[[0]*n]*n` → all rows are the SAME list (`b[0] is b[1]` True). Reassigning `b[0]=[...]` hides it; mutating `b[0][0]=x` changes all rows. Always `[[0]*n for _ in range(n)]`.
+- Rotation swaps dimensions (A×B → B×A) → **in-place requires square N×N**.
+
+## 1.7 Rotate Matrix
+- Rotation formula: `(r, c)` → `(c, n-1-r)`.
+- Recipe: **transpose + reverse each row** = 90° clockwise.
+- Transpose in place: swap `m[r][c] ↔ m[c][r]` with **triangle bounds `range(r+1, n)`** — each pair visited once, no double-swap, diagonal skipped.
+- Copy version = O(n²) space; in-place = **O(1)**. Time O(n²).
+- Python: `a, b = b, a` tuple swap; `row.reverse()`.
+
 ---
 
 ## Quick lookup
