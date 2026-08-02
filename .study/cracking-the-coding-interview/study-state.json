@@ -1,0 +1,25 @@
+{
+  "book": "cracking-the-coding-interview",
+  "source": "/Users/asingh/SourceCode/job-prep/books-with-ai/cracking-the-coding-interview/CrackingtheCodingInterview.pdf",
+  "tiers_confirmed": true,
+  "units": {
+    "big-o": { "status": "notes", "tier": 1 },
+    "technical-questions-strategy": { "status": "not-started", "tier": 1 },
+    "arrays-and-strings": { "status": "notes", "tier": 1 },
+    "linked-lists": { "status": "not-started", "tier": 1 },
+    "stacks-and-queues": { "status": "not-started", "tier": 2 },
+    "trees-and-graphs": { "status": "not-started", "tier": 1 },
+    "recursion-and-dp": { "status": "not-started", "tier": 1 },
+    "sorting-and-searching": { "status": "not-started", "tier": 1 },
+    "bit-manipulation": { "status": "not-started", "tier": 2 },
+    "math-and-logic-puzzles": { "status": "not-started", "tier": 2 },
+    "object-oriented-design": { "status": "not-started", "tier": 2 },
+    "threads-and-locks": { "status": "not-started", "tier": 2 },
+    "system-design-and-scalability": { "status": "skipped", "tier": 3, "note": "de-prioritized by learner" },
+    "databases": { "status": "not-started", "tier": 2 },
+    "behavioral-questions": { "status": "not-started", "tier": 2 },
+    "moderate-hard-practice": { "status": "not-started", "tier": 3 }
+  },
+  "last_unit": null,
+  "last_session": null
+}

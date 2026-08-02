@@ -1,0 +1,51 @@
+# Arrays and Strings — Condensed Notes
+
+## Key ideas
+- Array and string questions are often **interchangeable** — the same technique applies to both. A string is basically an array of characters.
+- **Hash tables** are the #1 data structure in interviews: map keys → values for O(1) average lookup.
+- Know three core structures cold: **hash tables, ArrayList (resizable array), StringBuilder**.
+- Most problems reduce to: *frequency counting* (hash map/array), *two pointers*, *sliding window*, or *in-place pointer manipulation*.
+
+## Details
+
+### Hash tables
+- Implementation: array of linked lists + a hash-code function. Steps:
+  1. Compute key's hash code (an int/long).
+  2. Map hash code to array index (e.g. `hash(key) % array_length`).
+  3. At that index, a linked list holds key/value pairs (handles collisions).
+- Lookup: compute hash → index → walk the linked list for the key.
+- **Runtime:** worst case O(N) if collisions are bad; average O(1) with a good implementation.
+- **Alternative:** balanced BST instead of linked list → O(log N) lookup, less space, iterate keys in order.
+
+### ArrayList / resizable arrays
+- Dynamic array that doubles in size when full. O(1) access.
+- Doubling takes O(N) time but happens rarely → **amortized insertion O(1)**.
+- Total copies to insert N elements: N/2 + N/4 + N/8 + … + 1 < N → O(N) total, O(1) each on average.
+- Memory aid: walking a kilometer by taking half-steps (0.5 + 0.25 + 0.125…) never exceeds 1 km.
+
+### StringBuilder — the O(xn²) trap
+- Naive `String += w` in a loop: each concat copies the whole growing string.
+  - Copy work: x + 2x + 3x + … + nx = **O(x·n²)** where x = string length, n = number of strings.
+- **StringBuilder** keeps a resizable array of strings, copies to a string only at the end → **O(x·n)**.
+
+## Common pitfalls
+1. `+=` string concatenation in a loop → quadratic. Use StringBuilder.
+2. Hash table with `N` as both array length and key count → confusing; keep variables distinct.
+3. Forgetting worst-case O(N) hash collisions when asked "worst case".
+4. Index/off-by-one errors when editing strings in place (URLify, rotations).
+
+## Problems in this chapter (try before looking at solutions)
+| # | Problem | Key technique | Expected runtime |
+|---|---|---|---|
+| 1.1 | Is Unique | boolean array / char set (or bit vector, or sort) | O(N) or O(N log N) |
+| 1.2 | Check Permutation | char count array (assume ASCII) | O(N) |
+| 1.3 | URLify | in-place two-scan: count spaces, edit back-to-front | O(N) |
+| 1.4 | Palindrome Permutation | count chars; at most one odd count allowed | O(N) |
+| 1.5 | One Away | two pointers with one edit budget | O(N) |
+| 1.6 | String Compression | build with StringBuilder, check length first | O(N) |
+| 1.7 | Rotate Matrix | layer-by-layer, 4-way swap | O(N²) |
+| 1.8 | Zero Matrix | mark zero rows/cols with first-row/first-col flags | O(MN) |
+| 1.9 | String Rotation | `s2` is substring of `s1+s1` | O(N) |
+
+## ELI5
+Think of a hash table as a coat-check: each coat (value) gets a ticket number (hash) that tells you the exact hook (index) to find it. A good hash spreads coats evenly so you almost always find yours instantly — O(1). If everyone's ticket points to the same hook (collision), you have to dig through a pile — O(N). StringBuilder is like writing on a whiteboard (append freely) vs string `+=` which is like copying the whole sentence to a fresh piece of paper every time you add one word.
