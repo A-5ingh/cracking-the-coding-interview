@@ -68,3 +68,23 @@
 
 ## ELI5
 Think of a hash table as a coat-check: each coat (value) gets a ticket number (hash) that tells you the exact hook (index) to find it. A good hash spreads coats evenly so you almost always find yours instantly — O(1). If everyone's ticket points to the same hook (collision), you have to dig through a pile — O(N). StringBuilder is like writing on a whiteboard (append freely) vs string `+=` which is like copying the whole sentence to a fresh piece of paper every time you add one word.
+
+## REVISION REFERENCE — Is Unique (1.1)
+
+### Three solutions ladder (in order of sophistication)
+1. **Brute force pairwise (O(n²), O(1))**: nested loop `j = i+1`. THE answer when "no additional data structures" is the constraint. Don't throw it away — it's legit for that follow-up.
+2. **Set/hash presence (O(n), O(1))**: `seen = set()`, return False if char already in set. Simpler than counting — you only need seen-ness, not counts.
+3. **Bit vector (O(n), O(1))**: one integer holds 26 booleans (lowercase a–z). `bit = 1 << (ord(c) - ord('a'))`; `checker & bit` checks, `checker |= bit` sets.
+
+### Space complexity gotcha
+- Hash map over characters is **O(1) space, not O(n)** — the dict is bounded by the alphabet (128/256/65536 keys), independent of string length. Only grows with the number of DISTINCT values, which is capped.
+
+### The bit-vector mental model (understand, don't memorize)
+- Bit = a light switch (on/off). An integer = a row of switches. Position 0 is rightmost.
+- Letter → switch number: `ord(c) - ord('a')` gives a=0, b=1, …, z=25.
+- `1 << n` = the number with exactly the nth switch on (e.g. `1 << 2` = `000100`).
+- `checker & bit` non-zero ⇒ that switch already on ⇒ char seen before ⇒ duplicate.
+- `checker |= bit` ⇒ flip that switch on (harmless to others).
+- Trace "abca": set c→set b→set a→check a ⇒ collision → False.
+- **Pattern to reuse:** small fixed set of booleans (26 letters, flags, masks) ⇒ pack into integer bits. Reappears in Bit Manipulation (Ch 5) and DP bitmasks.
+- **Caveat to state in interviews:** assumes lowercase a–z; for full ASCII use a 128-bit structure or bool array of size 128.
