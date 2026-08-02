@@ -28,6 +28,25 @@
   - Copy work: x + 2x + 3x + … + nx = **O(x·n²)** where x = string length, n = number of strings.
 - **StringBuilder** keeps a resizable array of strings, copies to a string only at the end → **O(x·n)**.
 
+## REVISION REFERENCE — One Away (1.5)
+
+### The two-pointer-with-one-shift pattern
+- Skeleton: `abs(len diff) > 1` → False. Then two pointers + edit budget.
+- Pointer rules (memorize these three):
+  1. **Chars match** → advance both pointers.
+  2. **Chars differ, equal lengths** (replace) → advance both pointers, +1 edit.
+  3. **Chars differ, lengths differ by 1** (insert/remove) → advance ONLY the longer string's pointer, +1 edit. This is the "shift" that realigns.
+- Zero edits is allowed — the final check is `edits <= 1`, never `edits == 1`.
+- O(n) time, O(1) space.
+
+### Pitfalls hit
+- Index-by-index comparison breaks on insert/remove because the strings misalign — must allow one skip.
+- Infinite loop: forgetting to advance pointers on the MATCH case (only advancing on mismatch).
+- Check test expectations too: "pale"→"plea" is genuinely TWO edits (rotation), not one.
+
+### When this pattern recurs
+- Any "compare two strings/arrays with one allowed difference" problem (edit distance lite, subsequence checks).
+
 ## REVISION REFERENCE — Palindrome Permutation (1.4)
 
 ### The rule
