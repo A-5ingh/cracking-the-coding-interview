@@ -23,7 +23,7 @@
 - Full details in `notes/01-big-o.md` + `notes/02-arrays-and-strings.md`.
 
 ## Files
-- Code: `code/pb1-string-permutations.py`, `code/pb2-string-isunique.py`, `code/pb3-string-palindrome-permutation.py` (all solutions, tested)
+- Code: `code/pb1.1-string-permutations.py`, `code/pb1.2-string-isunique.py`, `code/pb1.3-string-palindrome-permutation.py` (all solutions, tested; named per problem number)
 - Quiz logs: `quiz-log/arrays-and-strings-session-01.md`, `-02.md`, `-03.md`
 - Flashcards: `flashcards/01-big-o.*`, `flashcards/02-arrays-and-strings.*`
 
