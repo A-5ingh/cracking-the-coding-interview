@@ -28,6 +28,25 @@
   - Copy work: x + 2x + 3x + … + nx = **O(x·n²)** where x = string length, n = number of strings.
 - **StringBuilder** keeps a resizable array of strings, copies to a string only at the end → **O(x·n)**.
 
+## REVISION REFERENCE — Check Permutation (1.2)
+
+### Existence ≠ counts (THE lesson)
+- A permutation means the **same multiset**: same letters AND same counts. Checking "does each char exist in the other string" is wrong — it ignores how many of each.
+- Counterexample that passes existence checks but fails: `"aab"` vs `"abb"` — every letter exists in both, but counts differ (a×2,b×1 vs a×1,b×2).
+- Even symmetric existence (loop s1 then loop s2) fails — it only proves the strings share the same SET of letters.
+- Fail-fast test to always include: `("aab","abb")` → False. Also length guard `len(s1) != len(s2)`.
+
+### Two correct solutions
+1. **Sort & compare (O(n log n))**: `sorted(s1) == sorted(s2)`. Simple, hard to get wrong.
+2. **Frequency count (O(n))**: count chars of s1 in dict/array, walk s2 decrementing; if a count is missing or goes negative → False. Space O(1) (alphabet-bounded).
+
+### Complexity trap
+- `c in s2` inside a loop is **O(n·m) worst case** (substring scan per char), NOT O(n).
+- Good interview answer: "Sorting gives O(n log n); a frequency count gives O(n) if performance matters."
+
+### Python `in` operator on strings
+- `c in s2` on a string is a substring search, O(m) worst case. On a set/dict it's O(1). Don't conflate the two.
+
 ## Common pitfalls
 1. `+=` string concatenation in a loop → quadratic. Use StringBuilder.
 2. Hash table with `N` as both array length and key count → confusing; keep variables distinct.
