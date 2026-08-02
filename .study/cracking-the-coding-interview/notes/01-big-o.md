@@ -1,12 +1,12 @@
 # Big O — Condensed Notes
 
 ## Key ideas
-- **Big O = how runtime grows** as input size (N) grows. It's about the *rate of increase*, not exact speed.
-- Drop constants: O(2N) → O(N). O(N) code can be slower than O(N²) for small inputs — Big O is about scaling.
-- Drop non-dominant terms: O(N² + N) → O(N²), O(N + log N) → O(N).
-- Space complexity counts memory too — including the call stack for recursion.
-- Common runtimes, best to worst: **O(1) < O(log N) < O(N) < O(N log N) < O(N²) < O(2^N) < O(N!)**
-- In interviews, Big O = tightest bound (industry meaning), not the academic "upper bound" meaning.
+- **Big O = how runtime scales** with input N. Rate of increase, not speed.
+- Drop constants: O(2N) → O(N). O(N) can be slower than O(N²) at small N.
+- Drop non-dominant: O(N² + N) → O(N²), O(N + log N) → O(N).
+- Space = memory too, **including recursion call stack**.
+- Order: **O(1) < O(log N) < O(N) < O(N log N) < O(N²) < O(2^N) < O(N!)**
+- Interview meaning = **tightest** bound, not academic upper bound.
 
 ## Details
 
@@ -34,12 +34,11 @@
 - Same reason finding in a balanced BST is O(log N).
 - Log base doesn't matter for Big O (differ by constant factor). Exponent base DOES matter (2^N vs 8^N differ hugely).
 
-### Recursive runtimes — the critical pattern
-- **Recursive function with multiple branches → O(branches^depth)** (commonly O(2^N)).
-- Example: `f(n) = f(n-1) + f(n-1)` → O(2^N). Not O(N²) — common mistake!
-- Space is only O(N) (only one path on the stack at a time).
-- Fibonacci `fib(n-1) + fib(n-2)` → O(2^N); memoization turns it into O(N).
-- Memoization = cache previously computed results → constant work per value.
+### Recursive runtimes — critical pattern
+- **Multiple branches → O(branches^depth)** (commonly O(2^N)).
+- `f(n) = f(n-1) + f(n-1)` → **O(2^N)**, NOT O(N²). Common mistake!
+- Space = O(N) (one path on stack at a time).
+- `fib(n-1) + fib(n-2)` → O(2^N); **memoization → O(N)**.
 
 ### Two-variable runtimes
 - Two different inputs A, B: nested loops = O(A×B), NOT O(N²). Keep both variables.
@@ -84,41 +83,32 @@
 ## ELI5 explanation (if needed)
 Big O answers: "If I make the input twice as big, does the algorithm take ~twice as long (O(N)), or 4× as long (O(N²)), or the same time (O(1))?" It's like asking how a recipe's cooking time changes when you double the ingredients — linear scaling (twice the ingredients, twice the time) vs quadratic (twice the ingredients, 4× the time) vs constant (still 10 min to boil water).
 
-## REVISION REFERENCE (from quiz misses — review before interviews)
+## REVISION REFERENCE (quiz misses — review before interviews)
 
 ### Space complexity (was weak)
-- Space = **depth of the recursion tree**, NOT the total number of calls.
-- Mental model: rope ladder down a well — only one rung has your foot, but the ladder is N rungs long and you occupy the whole path. The stack holds the entire path root→current leaf.
-- Each paused recursive call occupies stack memory → a recursion N deep = **O(N) space**, even with zero data allocation.
-- N calls that finish one-by-one (not nested/on-stack simultaneously) = **O(1) space**.
-- Examples: `sum(n)` recursing N deep → O(N) space. `pairSum` called in a loop, each returning → O(1) space.
-- Arrays: size N → O(N) space; N×N → O(N²).
+- Space = **depth of recursion tree**, NOT total calls.
+- Rope-ladder mental model: hold whole path root→leaf at once.
+- Recursion N deep = **O(N) space**, even with zero allocation.
+- N calls finishing one-by-one (not on stack together) = **O(1)**.
+- `sum(n)` N deep → O(N); `pairSum` in loop → O(1). Array N → O(N), N×N → O(N²).
 
 ### Recursive runtime pattern (was uncertain)
-- Rule: recursive function with **b calls per invocation**, recursing to **depth d** → **O(b^d)**.
-- Two branches, depth N → **O(2^N)** (most common).
-- Visualize as a call tree: levels have 2⁰, 2¹, 2², 2³… nodes; N levels → last level 2^N.
-- Common mistake: calling double recursion "O(N²)" — wrong, it's exponential.
-- Straight recursion `f(n-1)` (one branch) → **O(N)** time, **O(N)** space.
-- **KEY NUANCE:** depth matters, not just branches. A balanced tree has depth log N, so 2^depth = 2^(log N) = **O(N)** — not exponential!
+- **b calls, depth d → O(b^d).** Two branches, depth N → O(2^N).
+- Call tree: levels 2⁰, 2¹, 2²…; N levels → last = 2^N.
+- Double recursion is **exponential**, not O(N²).
+- One branch `f(n-1)` → **O(N)** time, **O(N)** space.
+- **KEY:** depth matters. Balanced tree depth = log N → 2^(log N) = **O(N)**, not exponential!
 
-### The "don't trust tree instincts" trap
-- `sum(node) = sum(left) + value + sum(right)` over a balanced BST touches every node exactly once → **O(N)**, not O(log N).
-- Just because it's a balanced binary tree does NOT mean log N. Log N only appears when the search space is *halved* per step (search), not when you *visit every node* (sum/traverse).
-- O(2^N) only applies when depth itself is N (input shrinks by 1 each call). When input halves (depth = log N), even branching gives 2^(log N) = N.
+### "Don't trust tree instincts" trap
+- `sum = sum(left) + value + sum(right)` touches each node once → **O(N)**, not O(log N).
+- log N only when search space **halved** per step (search), not when visiting every node.
+- 2^N only when depth = N (input shrinks by 1). Input halves → depth log N → linear.
 
-### Depth of a tree (visualized)
-- Depth = number of generations from root to deepest leaf. Balanced tree of N=8: depth 3 (each level doubles nodes: 1,2,4,8). Degenerate (linked-list shaped) tree of N=8: depth 7 (one node per level).
-- **Balanced:** depth = log N. **Degenerate:** depth ≈ N.
-- `sum`/traverse always visits every node → time **O(N)** either way. Space follows DEPTH: balanced → O(log N), degenerate → O(N).
-- Memory aid: recursion space = the rope ladder down the well — you hold the whole path root→leaf at once.
+### Depth of a tree
+- Depth = generations root→deepest leaf. Balanced N=8 → depth 3 (levels 1,2,4,8). Degenerate → depth 7.
+- **Balanced: depth log N. Degenerate: depth ≈ N.**
+- Traverse/sum: time **O(N)** either way; space follows depth → O(log N) vs O(N).
 
-### Two-input trap (avoid)
-- Two different arrays/inputs A, B → **O(A×B)** for nested, **NOT O(N²)**.
-- Only collapse to one variable when it's truly the same input.
-
-### Naming trap
-- When a problem has two sizes (e.g. string length + array length), use distinct names (s, a) — mixing N causes wrong answers like the "sort strings then sort array" example.
-
-### Amortized time
-- ArrayList resizing: occasional O(N) copies are spread out → **amortized O(1)** per insert. Sum 1+2+4+…+X ≈ 2X over X inserts.
+### Two-input trap
+- Two inputs A, B nested → **O(A×B)**, NOT O(N²).
+- Name them distinctly (s, a) — mixing N causes the "sort strings then sort array" error.
