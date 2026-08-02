@@ -28,6 +28,24 @@
   - Copy work: x + 2x + 3x + … + nx = **O(x·n²)** where x = string length, n = number of strings.
 - **StringBuilder** keeps a resizable array of strings, copies to a string only at the end → **O(x·n)**.
 
+## REVISION REFERENCE — Palindrome Permutation (1.4)
+
+### The rule
+- A permutation of a palindrome exists iff **at most ONE character has an odd count**.
+- Why: palindrome reads same forward/backward → every letter needs a twin on the opposite side; only the middle (odd-length strings) can be unmatched.
+- 0 odd counts → fine (even length, e.g. "aabb"); 1 odd count → that letter is the middle (e.g. "aab" → "aba"); 2+ odd counts → impossible (only one middle seat).
+
+### Concept clarifications
+- Permutation = rearrangement of letters (word scramble). Not adding/removing letters.
+- Reversing a string is NOT a test for permutation-of-palindrome — it's the definition of a palindrome. Only already-palindromic strings reverse to themselves.
+- "Is it a permutation of a palindrome" = "does at least ONE shuffle form a palindrome?"
+
+### Solution
+- Count chars (dict), count how many have odd frequency, return `odd_count <= 1`.
+- O(n) time, O(1) space (dict bounded by alphabet).
+- Handle spaces/case: `s.lower()` and strip spaces — state the assumption explicitly in interviews.
+- Bonus: XOR toggle — `checker ^= 1 << (ord(c) - ord('a'))` flips each letter's bit; at end count set bits (`bin(checker).count("1")`) — odd counts = set bits. ≤1 → true.
+
 ## REVISION REFERENCE — Check Permutation (1.2)
 
 ### Existence ≠ counts (THE lesson)

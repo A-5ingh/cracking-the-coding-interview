@@ -5,13 +5,15 @@
 
 ## Where we are
 - **Current unit:** Arrays & Strings (Tier 1, in progress)
-- **Last completed:** Problem 1.1 Is Unique (session 2), Problem 1.2 Check Permutation (session 1)
-- **Next up:** Problem 1.4 Palindrome Permutation (reuses counting technique) or 1.5 One Away (two pointers), then finish the remaining Arrays & Strings problems before moving to Linked Lists.
+- **Last completed:** Problem 1.4 Palindrome Permutation (session 3) — 14/14 tests, O(n)/O(1)
+- **Completed so far:** 1.2 Check Permutation, 1.1 Is Unique, 1.4 Palindrome Permutation
+- **Next up:** 1.5 One Away (two pointers), 1.6 String Compression, 1.3 URLify, 1.7–1.9 — then Linked Lists.
 
 ## Mastered so far
 - **Big O (quizzed, Tier 1 complete):** loop complexity (sequential/nested/two-input), recursive runtimes O(branches^depth), space = recursion depth not call count, tree-depth trap (balanced→O(log N) depth), amortized O(1) ArrayList, existence≠counts.
 - **Check Permutation (1.2):** two correct solutions — sort-compare O(n log n), frequency count O(n). Lesson: permutation = same multiset (letters AND counts).
 - **Is Unique (1.1):** three solutions — brute force O(n²), set O(n)/O(1), bit vector O(n)/O(1). Bit-vector mental model understood (bit = switch, & checks, | sets, 1<<k = bit k).
+- **Palindrome Permutation (1.4):** dict count, rule = at most ONE odd count. O(n) time, O(1) space. Also taught XOR bit-toggle bonus version.
 
 ## Revision points (from quiz misses)
 - Space complexity = depth of recursion tree, not total calls. Rope-ladder mental model.
@@ -21,8 +23,8 @@
 - Full details in `notes/01-big-o.md` + `notes/02-arrays-and-strings.md`.
 
 ## Files
-- Code: `code/pb1-string-permutations.py`, `code/pb2-string-isunique.py` (all solutions, tested)
-- Quiz logs: `quiz-log/arrays-and-strings-session-01.md`, `-session-02.md`
+- Code: `code/pb1-string-permutations.py`, `code/pb2-string-isunique.py`, `code/pb3-string-palindrome-permutation.py` (all solutions, tested)
+- Quiz logs: `quiz-log/arrays-and-strings-session-01.md`, `-02.md`, `-03.md`
 - Flashcards: `flashcards/01-big-o.*`, `flashcards/02-arrays-and-strings.*`
 
 ## Next session tips
