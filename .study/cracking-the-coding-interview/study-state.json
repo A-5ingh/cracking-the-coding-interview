@@ -21,6 +21,8 @@
     "moderate-hard-practice": { "status": "not-started", "tier": 3 }
   },
   "last_unit": "arrays-and-strings",
-  "last_session": "2026-08-02",
+  "last_session": "2026-08-03",
+  "last_context_pct": null,
+  "session_count": 1,
   "next_up": "Problem 1.4 Palindrome Permutation (or 1.5 One Away) — continue Arrays & Strings, then Linked Lists"
 }
