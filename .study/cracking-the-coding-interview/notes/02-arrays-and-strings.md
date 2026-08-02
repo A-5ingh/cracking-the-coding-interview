@@ -28,6 +28,27 @@
   - Copy work: x + 2x + 3x + … + nx = **O(x·n²)** where x = string length, n = number of strings.
 - **StringBuilder** keeps a resizable array of strings, copies to a string only at the end → **O(x·n)**.
 
+## REVISION REFERENCE — String Compression (1.6)
+
+### Core insight
+- Compression needs CONSECUTIVE runs, NOT total character counts. A hashmap of totals is wrong — order matters. Use an i/j sliding window over consecutive chars.
+- Per-run contribution to compressed output = **1 + len(str(count))** — the letter plus the digit(s). Handles counts ≥ 10 (a100 → 4 chars).
+
+### Two-pass with early exit (the standard solution)
+- Pass 1: walk s, for each run add `1 + len(str(count))` to `compress_len`. Cheap — integer math, no string building.
+- If `compress_len >= len(s)` → return s immediately (never build).
+- Pass 2: build the output string only when compression helps.
+- O(n) time (2 passes still O(n)), O(n) space for output.
+
+### Bug to remember
+- BOTH passes must handle the final run when the loop ends (`if j == len(s): ...` guard). Pass 1 forgetting it made compress_len wrong (e.g. 0 for "aa") and broke early-exit decisions.
+
+### SOLUTION NOTES (book vs mine, from post-solution review)
+- **My solution:** two-pointer `i`/`j` window + two passes (count length, early-exit, build). O(n) time, O(n) space. Functionally equal to book's final answer — same formula `1 + len(str(count))`, same early exit.
+- **Book's solution:** single pointer + **lookahead** — `if (i + 1 >= length or s[i] != s[i+1])`. No `i = j` reset, no separate final-run guard (lookahead catches it naturally). Extracts `countCompression()` helper.
+- **Gap:** two-pointer needs more state (i, j, count, reset) — the source of the final-run bug. Single-pointer lookahead is the cleaner idiom for consecutive-run problems.
+- **Pattern name:** lookahead run-detection. Reuse for: run-length encoding, "compress/decompress", any consecutive-element grouping.
+
 ## REVISION REFERENCE — One Away (1.5)
 
 ### The two-pointer-with-one-shift pattern
@@ -47,6 +68,13 @@
 ### When this pattern recurs
 - Any "compare two strings/arrays with one allowed difference" problem (edit distance lite, subsequence checks).
 
+### SOLUTION NOTES (book vs mine, from post-solution review)
+- **My solutions:** length-diff bail + two-pointer walk with edit budget (branch on equal/different lengths). Passed all tests.
+- **Book's solutions:** (1) split into `oneEditReplace` + `oneEditInsert` helpers; (2) merged single method that picks shorter/longer, advances the longer string's pointer on mismatch (equivalent to mine).
+- **Verdict:** functionally equivalent — same O(n) time, O(1) space, same "advance only the longer pointer on mismatch" core.
+- **Gap:** the book's length-dispatch approach (`==` → replace, `+1`/`-1` → insert) is cleaner to read than my mid-loop `if len(ip)==len(op)` branch inside the while. Also the book notes the runtime is O(n) where n = SHORTER string — a nice precision I didn't state.
+- **Pattern name:** two-pointer with one allowed shift (single-pass edit-distance-lite).
+
 ## REVISION REFERENCE — Palindrome Permutation (1.4)
 
 ### The rule
@@ -64,6 +92,13 @@
 - O(n) time, O(1) space (dict bounded by alphabet).
 - Handle spaces/case: `s.lower()` and strip spaces — state the assumption explicitly in interviews.
 - Bonus: XOR toggle — `checker ^= 1 << (ord(c) - ord('a'))` flips each letter's bit; at end count set bits (`bin(checker).count("1")`) — odd counts = set bits. ≤1 → true.
+
+### SOLUTION NOTES (book vs mine, from post-solution review)
+- **My solutions:** dict count → odd_count <= 1; XOR bit-toggle → count set bits. Both correct, O(n)/O(1).
+- **Book's solutions:** 3 variants — (1) hash table count + checkMaxOneOdd; (2) incremental countOdd tracking while building; (3) bit vector + the elegant **`bitVector & (bitVector - 1) == 0`** trick to check "exactly one bit set" (instead of counting bits like I did).
+- **Verdict:** my dict solution ≈ book's solution #1 exactly. My XOR version is functionally the book's solution #3 but I counted set bits with `bin().count()`; the book checks single-bit-set with `(x & (x-1)) == 0` — a famous bit trick worth memorizing.
+- **Gap:** the `(n & (n-1)) == 0` trick is the one new thing — use it whenever "is exactly one bit set" comes up. Also: book maps non-letters to -1 and skips them, a cleaner way to ignore spaces than my `.replace(" ", "")` (which only handles spaces, not punctuation).
+- **Pattern name:** odd-count check via parity; bit-toggle / bitmask parity.
 
 ## REVISION REFERENCE — Check Permutation (1.2)
 
@@ -83,6 +118,13 @@
 
 ### Python `in` operator on strings
 - `c in s2` on a string is a substring search, O(m) worst case. On a set/dict it's O(1). Don't conflate the two.
+
+### SOLUTION NOTES (book vs mine, from post-solution review)
+- **My solutions:** sort-compare `sorted(s1)==sorted(s2)` and freq-count via dict. Both correct.
+- **Book's solutions:** identical two — sort & compare (book calls it "clean, simple, easy to understand... may be superior in a practical sense") and char-count array (book uses `int[128]`, decrement-on-walk, return false if any count < 0). Book also emphasizes ASKING the interviewer about case sensitivity and whitespace before coding.
+- **Verdict:** functionally identical. My dict approach = book's `int[128]` approach (mine is alphabet-bounded dict; book's is fixed ASCII array — both O(1) space).
+- **Gap:** I didn't ask the clarifying questions (case-sensitive? whitespace significant?) before coding. In a real interview, state assumptions: "I'm assuming ASCII, case-sensitive, whitespace significant."
+- **Pattern name:** frequency-count / multiset comparison.
 
 ## Common pitfalls
 1. `+=` string concatenation in a loop → quadratic. Use StringBuilder.
@@ -125,3 +167,10 @@ Think of a hash table as a coat-check: each coat (value) gets a ticket number (h
 - Trace "abca": set c→set b→set a→check a ⇒ collision → False.
 - **Pattern to reuse:** small fixed set of booleans (26 letters, flags, masks) ⇒ pack into integer bits. Reappears in Bit Manipulation (Ch 5) and DP bitmasks.
 - **Caveat to state in interviews:** assumes lowercase a–z; for full ASCII use a 128-bit structure or bool array of size 128.
+
+### SOLUTION NOTES (book vs mine, from post-solution review)
+- **My solutions:** brute force O(n²), then freq-dict O(n), then bit-vector O(n)/O(1). All correct.
+- **Book's solutions:** identical three options — O(n²) brute force, bit vector using `checker & (1 << val)`, and (as the "no extra structures" fallback) O(n²) pairwise OR sort O(n log n).
+- **Verdict:** my bit-vector matches the book's exactly (same `checker & (1<<val)` / `checker |= (1<<val)`). I also mentioned the set-based O(n) solution which the book doesn't feature (it jumps straight to the bit vector) — that's a legitimately good alternative for the non-constrained case.
+- **Gap:** none functionally. Interview polish: state the ASCII assumption explicitly ("I'm assuming extended ASCII, 256 chars") before coding.
+- **Pattern name:** bit-vector set / "boolean set packed into an int."
