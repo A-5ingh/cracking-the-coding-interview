@@ -5,14 +5,14 @@
 
 ## Where we are
 - **Current unit:** Linked Lists (Ch 2, Tier 1) — in progress
-- **Last completed:** Problem 2.1 Remove Dups (session 1) — 7/7 + 6/6 pass, buffer + no-buffer
-- **Next up:** 2.2 Return Kth to Last (two-pointer offset), then 2.3–2.8.
+- **Last completed:** Problem 2.2 Return Kth to Last (session 2) — 9/9 pass, offset technique + k guards
+- **Next up:** 2.3 Delete Middle Node (given only that node), then 2.4–2.8.
 
 ## Mastered so far
 - **Big O (quizzed, Tier 1 complete):** loop complexity, recursive runtimes O(branches^depth), space = recursion depth, tree-depth trap, amortized O(1) ArrayList, existence≠counts.
 - **Chapter 1 complete (all 9):** Check Permutation (sort/count), Is Unique (brute/set/bits), Palindrome Permutation (≤1 odd), One Away (two-pointer 1 shift), String Compression (runs + early exit), URLify (edit backwards), Rotate Matrix (transpose+reverse), Zero Matrix (first row/col markers), String Rotation (s1+s1).
-- **Linked Lists fundamentals:** pointer = sticky note; delete = prev.next = curr.next; advance prev only on keep; head deletion special. Remove Dups done (buffer + no-buffer).
-- **Patterns owned:** frequency-count/multiset, bit-vector set, odd-count parity (XOR), two-pointer-with-shift, lookahead run-detection, edit-backwards, transpose+reverse, matrix-as-scratch-space, substring-in-doubled-string, two-pointer-walk-with-prev.
+- **Linked Lists (2.1–2.2):** pointer = sticky note; delete = prev.next = curr.next; advance prev only on keep; head deletion special; Remove Dups (buffer + no-buffer); Kth-to-Last via **offset technique** (front k ahead, same speed).
+- **Patterns owned:** frequency-count/multiset, bit-vector set, odd-count parity (XOR), two-pointer-with-shift, lookahead run-detection, edit-backwards, transpose+reverse, matrix-as-scratch-space, substring-in-doubled-string, two-pointer-walk-with-prev, offset-technique.
 
 ## Revision points (from quiz misses)
 - Space complexity = depth of recursion tree, not total calls. Rope-ladder mental model.

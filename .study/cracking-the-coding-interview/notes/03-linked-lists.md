@@ -52,3 +52,10 @@ class Node:
 - **With buffer:** `seen` set + prev/curr, prev advances only on kept. O(n)/O(n).
 - **No buffer:** nested walk — outer picks value, inner removes matches. O(n²)/O(1).
 - Both match book. Pattern: **two-pointer walk with prev**.
+
+## REVISION REFERENCE — Return Kth to Last (2.2)
+- **Offset technique** (NOT runner): two pointers SAME speed, front starts k ahead. Fixed gap = k → when front hits null, back is kth-to-last. Works any length, no size needed.
+- Runner (2x) finds the MIDPOINT; offset (k ahead) finds kth-from-end — don't conflate.
+- Check headstart completion AFTER the loop (`if k != 0: return None`), NOT inside on `kth.next` (that breaks valid k==length, since last node's next is legitimately null).
+- Convention: k=1 = last → `if k <= 0: return None` covers 0 and negatives. Confirm 0-vs-1-indexed k with interviewer.
+- O(n) time, O(1) space.
