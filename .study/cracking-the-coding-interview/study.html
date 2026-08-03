@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cracking The Coding Interview</title>
+<style>
+  :root { --ink: #1c2333; --accent: #2563eb; --muted: #6b7280; --card: #fff; --bg: #f8fafc; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; line-height: 1.55; }
+  header { background: var(--ink); color: #fff; padding: 1.2rem 2rem; }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: .6rem 2rem; display: flex; gap: .5rem; flex-wrap: wrap; z-index: 5; }
+  nav button, nav input { font: inherit; }
+  nav input { padding: .4rem .7rem; border: 1px solid #d1d5db; border-radius: 8px; width: 18rem; }
+  nav button { background: #eef2ff; border: 1px solid #c7d2fe; color: var(--accent); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; }
+  nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { max-width: 46rem; margin: 1.5rem auto; padding: 0 1.5rem 4rem; }
+  .view { display: none; }
+  .view.active { display: block; }
+  details { background: var(--card); border: 1px solid #e5e7eb; border-radius: 10px; margin: .7rem 0; overflow: hidden; }
+  summary { padding: .8rem 1rem; cursor: pointer; font-weight: 600; }
+  summary:hover { background: #f1f5f9; }
+  details > *:not(summary) { padding: 0 1rem; }
+  .sec { padding: .3rem 0; }
+  .sec-h { margin: 1rem 0 .3rem; font-size: 1.05rem; color: var(--accent); }
+  code { background: #f1f5f9; padding: .1rem .35rem; border-radius: 5px; font-size: .9em; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; }
+  th, td { border: 1px solid #e5e7eb; padding: .45rem .6rem; text-align: left; font-size: .95rem; }
+  th { background: #f1f5f9; }
+  .card { background: var(--card); border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.4rem; min-height: 9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.05rem; }
+  .card .back { display: none; }
+  .card.flipped .front { display: none; }
+  .card.flipped .back { display: block; }
+  .deck-controls { display: flex; gap: .6rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+  .deck-controls button { font: inherit; padding: .5rem 1.1rem; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+  .deck-controls button:hover { background: #f1f5f9; }
+  .counter { text-align: center; color: var(--muted); font-size: .9rem; }
+  .quiz-area { text-align: center; }
+  .quiz-area .q { font-size: 1.1rem; margin-bottom: .8rem; }
+  .quiz-area input { font: inherit; padding: .5rem .8rem; width: 70%; border: 1px solid #d1d5db; border-radius: 8px; }
+  .quiz-area .a { margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none; }
+  .quiz-area .a.show { display: block; }
+  .quiz-area .correct { background: #dcfce7; color: #166534; }
+  .quiz-area .incorrect { background: #fee2e2; color: #991b1b; }
+  .chip { display: inline-block; background: #eef2ff; color: var(--accent); border-radius: 999px; padding: .15rem .6rem; font-size: .8rem; margin-left: .5rem; }
+  @media print { nav, .no-print { display: none !important; } body { background: #fff; } details {
+    border: none; } main { max-width: none; } }
+</style>
+</head>
+<body>
+<header><h1>Cracking The Coding Interview</h1></header>
+<nav class="no-print">
+  <button data-view="notes" class="active">Notes</button>
+  <button data-view="cards">Flashcards</button>
+  <button data-view="quiz">Quiz</button>
+  <button data-view="print">Print View</button>
+  <input type="search" id="search" placeholder="Search notes...">
+</nav>
+<main><section id='view-notes' class='view active'><details open><summary>01 Big O</summary><h2 class='sec-h'>Big O — Condensed Notes</h2><h3 class='sec-h'>Key ideas</h3><div class='sec'>- <strong>Big O = how runtime scales</strong> with input N. Rate of increase, not speed.
+- Drop constants: O(2N) → O(N). O(N) can be slower than O(N²) at small N.
+- Drop non-dominant: O(N² + N) → O(N²), O(N + log N) → O(N).
+- Space = memory too, <strong>including recursion call stack</strong>.
+- Order: <strong>O(1) &lt; O(log N) &lt; O(N) &lt; O(N log N) &lt; O(N²) &lt; O(2^N) &lt; O(N!)</strong>
+- Interview meaning = <strong>tightest</strong> bound, not academic upper bound.</div><h3 class='sec-h'>Details</h3><h4 class='sec-h'>How to compute</h4><div class='sec'>1. Count the work per step (usually O(1) per iteration).
+2. Identify loops: sequential loops <strong>add</strong> (O(A + B)), nested loops <strong>multiply</strong> (O(A × B)).
+3. &quot;Do this, then do that&quot; → add. &quot;Do this <em>for each time</em> you do that&quot; → multiply.</div><h4 class='sec-h'>Best / Worst / Expected case</h4><div class='sec'>- Three ways to describe runtime for specific inputs (e.g. quicksort: best O(N), worst O(N²), expected O(N log N)).
+- Rarely discuss best case (any algorithm can be special-cased to O(1)).
+- Expected ≈ worst for most algorithms; sometimes differ — describe both.
+- Best/worst/expected ≠ big O/omega/theta. The former describe scenarios/inputs; the latter describe bounds (upper/lower/tight). Don&#x27;t muddle them.</div><h4 class='sec-h'>Space complexity</h4><div class='sec'>- Creating an array of size N → O(N) space; N×N 2D array → O(N²).
+- Recursion uses stack space: <code>sum(n)</code> recursing n deep = O(n) space. But N sequential calls that finish (not on stack simultaneously) = O(1) space.</div><h4 class='sec-h'>Amortized time (ArrayList example)</h4><div class='sec'>- When ArrayList doubles capacity: most inserts O(1), occasional insert O(N) (copy all elements).
+- Sum of doublings 1+2+4+...+X ≈ 2X, so X inserts total O(2X) → <strong>amortized O(1) per insert</strong>.</div><h4 class='sec-h'>Log N runtimes</h4><div class='sec'>- <strong>Binary search: halve the problem space each step → O(log N).</strong> 2^k = N → k = log₂N.
+- Same reason finding in a balanced BST is O(log N).
+- Log base doesn&#x27;t matter for Big O (differ by constant factor). Exponent base DOES matter (2^N vs 8^N differ hugely).</div><h4 class='sec-h'>Recursive runtimes — critical pattern</h4><div class='sec'>- <strong>Multiple branches → O(branches^depth)</strong> (commonly O(2^N)).
+- <code>f(n) = f(n-1) + f(n-1)</code> → <strong>O(2^N)</strong>, NOT O(N²). Common mistake!
+- Space = O(N) (one path on stack at a time).
+- <code>fib(n-1) + fib(n-2)</code> → O(2^N); <strong>memoization → O(N)</strong>.</div><h4 class='sec-h'>Two-variable runtimes</h4><div class='sec'>- Two different inputs A, B: nested loops = O(A×B), NOT O(N²). Keep both variables.
+- When a problem has &quot;length of string&quot; and &quot;length of array&quot;, use distinct names (s for string length, a for array length) to avoid the classic N-mixing error.</div><h3 class='sec-h'>Common pitfalls</h3><div class='sec'>1. Saying a double-recursive call is O(N²) — it&#x27;s O(2^N).
+2. Collapsing two different inputs to one N.
+3. Forgetting recursion stack space in space complexity.
+4. Adding constants back in (&quot;it&#x27;s O(2N) so it&#x27;s more precise&quot;) — no, it&#x27;s O(N).
+5. Assuming a BST always means log N — <code>sum(tree nodes)</code> is O(N), log only appears with halving search.
+6. <code>isPrime</code> loop to <code>x*x &lt;= n</code> → O(√n), not O(n).</div><h3 class='sec-h'>Key examples &amp; answers</h3><div class='sec'>- Two sequential loops over array → O(N)
+- Nested loops over same array → O(N²)
+- Nested loop <code>j = i+1</code> (unordered pairs) → O(N²) (≈N²/2)
+- Nested loops over two arrays A,B → O(A×B)
+- Reversing array (loop to N/2) → O(N)
+- Sorting each of A strings (length S) then sorting array → O(A·S·(log A + log S))
+- Summing all nodes in balanced BST → O(N)
+- isPrime → O(√n)
+- factorial(n) → O(n)
+- permutation of string (n chars) → O(n²·n!)
+- fib(n) → O(2^N); with memo → O(N)
+- powersOf2(n) (halving) → O(log N)</div><h3 class='sec-h'>Practice problems (from book, Vl.1–Vl.12) — try before looking</h3><div class='sec'>1. product(a,b) loop b times → O(b)
+2. power(a,b) recursive b calls → O(b)
+3. mod(a,b) constant work → O(1)
+4. div(a,b) while sum&lt;=a → O(a/b)
+5. sqrt helper binary search 1..n → O(log n)
+6. sqrt guessing 1..√n → O(√n)
+7. Unbalanced BST find → O(N) worst
+8. Search non-BST binary tree → O(N)
+9. copyArray using appendToNew → O(N²)
+10. sumDigits halving n by 10 → O(log n) (base 10 → digits count)
+11. printSortedStrings k length, 26 chars → O(k·26^k)
+12. intersection (mergesort b + binary search per a) → O(a log a + b log b) (dominant mergesort terms)</div><h3 class='sec-h'>ELI5 explanation (if needed)</h3><div class='sec'>Big O answers: &quot;If I make the input twice as big, does the algorithm take ~twice as long (O(N)), or 4× as long (O(N²)), or the same time (O(1))?&quot; It&#x27;s like asking how a recipe&#x27;s cooking time changes when you double the ingredients — linear scaling (twice the ingredients, twice the time) vs quadratic (twice the ingredients, 4× the time) vs constant (still 10 min to boil water).</div><h3 class='sec-h'>REVISION REFERENCE (quiz misses — review before interviews)</h3><h4 class='sec-h'>Space complexity (was weak)</h4><div class='sec'>- Space = <strong>depth of recursion tree</strong>, NOT total calls.
+- Rope-ladder mental model: hold whole path root→leaf at once.
+- Recursion N deep = <strong>O(N) space</strong>, even with zero allocation.
+- N calls finishing one-by-one (not on stack together) = <strong>O(1)</strong>.
+- <code>sum(n)</code> N deep → O(N); <code>pairSum</code> in loop → O(1). Array N → O(N), N×N → O(N²).</div><h4 class='sec-h'>Recursive runtime pattern (was uncertain)</h4><div class='sec'>- <strong>b calls, depth d → O(b^d).</strong> Two branches, depth N → O(2^N).
+- Call tree: levels 2⁰, 2¹, 2²…; N levels → last = 2^N.
+- Double recursion is <strong>exponential</strong>, not O(N²).
+- One branch <code>f(n-1)</code> → <strong>O(N)</strong> time, <strong>O(N)</strong> space.
+- <strong>KEY:</strong> depth matters. Balanced tree depth = log N → 2^(log N) = <strong>O(N)</strong>, not exponential!</div><h4 class='sec-h'>&quot;Don&#x27;t trust tree instincts&quot; trap</h4><div class='sec'>- <code>sum = sum(left) + value + sum(right)</code> touches each node once → <strong>O(N)</strong>, not O(log N).
+- log N only when search space <strong>halved</strong> per step (search), not when visiting every node.
+- 2^N only when depth = N (input shrinks by 1). Input halves → depth log N → linear.</div><h4 class='sec-h'>Depth of a tree</h4><div class='sec'>- Depth = generations root→deepest leaf. Balanced N=8 → depth 3 (levels 1,2,4,8). Degenerate → depth 7.
+- <strong>Balanced: depth log N. Degenerate: depth ≈ N.</strong>
+- Traverse/sum: time <strong>O(N)</strong> either way; space follows depth → O(log N) vs O(N).</div><h4 class='sec-h'>Two-input trap</h4><div class='sec'>- Two inputs A, B nested → <strong>O(A×B)</strong>, NOT O(N²).
+- Name them distinctly (s, a) — mixing N causes the &quot;sort strings then sort array&quot; error.</div></details><details open><summary>02 Arrays And Strings</summary><h2 class='sec-h'>Arrays and Strings — Notes (CHAPTER 1 COMPLETE ✅)</h2><h3 class='sec-h'>Core toolkit</h3><div class='sec'>- Arrays ⇄ strings <strong>interchangeable</strong> — same techniques.
+- 3 structures to know cold: <strong>hash table, ArrayList, StringBuilder</strong>.
+- Problems reduce to: <strong>frequency count, two pointers, sliding window, in-place edit</strong>.</div><h3 class='sec-h'>Hash table</h3><div class='sec'>- Array of linked lists + hash fn: hash → <code>hash % length</code> → list at index (collisions).
+- Lookup: <strong>avg O(1)</strong>, worst O(N) (bad collisions).
+- BST alternative → O(log N) lookup, sorted keys.
+- Memory: coat-check — ticket number → exact hook.</div><h3 class='sec-h'>ArrayList</h3><div class='sec'>- Doubles when full. <strong>Amortized insert O(1)</strong> (occasional O(N) copy amortized).
+- N/2 + N/4 + … + 1 &lt; N total copies.
+- Memory: half-steps 0.5+0.25+0.125… never reach 1 km.</div><h3 class='sec-h'>StringBuilder</h3><div class='sec'>- <code>str += w</code> in loop copies whole string each time → <strong>O(x·n²)</strong>.
+- StringBuilder: append to buffer, copy once → <strong>O(x·n)</strong>.
+- Use whenever <strong>building</strong> a string.</div><div class='sec'>---</div><h3 class='sec-h'>1.1 Is Unique — solutions ladder</h3><div class='sec'>| Approach | Time | Space | Use when |
+|---|---|---|---|
+| Pairwise <code>j=i+1</code> | O(n²) | O(1) | <strong>no extra structures allowed</strong> |
+| Set presence | O(n) | O(1) | default |
+| Bit vector | O(n) | O(1) | lowercase a–z |</div><div class='sec'>- Bit vector: <code>bit = 1 &lt;&lt; (ord(c)-ord(&#x27;a&#x27;))</code>; <code>checker &amp; bit</code> = <strong>check</strong>, <code>checker |= bit</code> = <strong>set</strong>.
+- <strong>Space trap:</strong> dict over chars = O(1) space (bounded by alphabet), NOT O(n).
+- Pattern: small fixed boolean set → pack into int. Recurs in Ch5/DP bitmasks.
+- State in interview: &quot;assuming ASCII&quot;.
+- Book = identical (same bit ops). I added the set version (book skips to bit vector). ✓</div><h3 class='sec-h'>1.2 Check Permutation</h3><div class='sec'>- <strong>Existence ≠ counts.</strong> Same multiset = letters AND counts.
+- Kills &quot;existence&quot; answers: <code>(&quot;aab&quot;,&quot;abb&quot;)</code> → False. Always include this test.
+- Solutions:
+  1. <strong>Sort</strong>: <code>sorted(s1)==sorted(s2)</code> — O(n log n), clean.
+  2. <strong>Freq count</strong>: count s1, decrement on s2, negative → False — O(n), O(1).
+- <code>c in s2</code> in loop = <strong>O(n·m)</strong> (substring scan), not O(n).
+- Gap: ask first — case-sensitive? whitespace? (&quot;I assume ASCII, case-sensitive.&quot;)
+- Book = identical (sort + <code>int[128]</code> count). ✓</div><h3 class='sec-h'>1.4 Palindrome Permutation</h3><div class='sec'>- Rule: <strong>at most ONE odd count.</strong>
+- Why: every letter needs a twin; only middle unmatched.
+- 0 odds (even len) ✓, 1 odd (odd len, it&#x27;s the middle) ✓, 2+ ✗.
+- Solutions: dict count → <code>odd_count &lt;= 1</code>. Or <strong>XOR toggle</strong> bits → count set bits.
+- <strong>Book trick:</strong> <code>(n &amp; (n-1)) == 0</code> = &quot;exactly one bit set&quot; (cleaner than counting).
+- Ignore non-letters via map→-1 (book), not just <code>.replace(&quot; &quot;,&quot;&quot;)</code>.</div><h3 class='sec-h'>1.5 One Away</h3><div class='sec'>- <strong>Two-pointer, one allowed shift.</strong> <code>abs(len diff) &gt; 1</code> → False.
+- Pointer rules (memorize):
+  1. <strong>Match</strong> → advance both.
+  2. <strong>Diff, equal len</strong> (replace) → advance both, +1 edit.
+  3. <strong>Diff, len diff 1</strong> (insert/remove) → advance <strong>only the longer</strong>, +1 edit.
+- <strong>Zero edits allowed</strong> → check <code>edits &lt;= 1</code>, never <code>== 1</code>.
+- Book dispatches by length (<code>==</code>→replace, <code>±1</code>→insert) — cleaner than mid-loop branch. Runtime = O(shorter).
+- Pitfalls: index-by-index breaks (shift); forgetting to advance on <strong>match</strong> = infinite loop; verify test expectations (&quot;pale&quot;→&quot;plea&quot; is 2 edits).</div><h3 class='sec-h'>1.6 String Compression</h3><div class='sec'>- <strong>Consecutive runs</strong> (i/j window), NOT total counts — hashmap is wrong, order matters.
+- Per-run length: <strong>1 + len(str(count))</strong> (handles a100 → 4 chars).
+- Two-pass: pass 1 compute <code>compress_len</code> (cheap) → <code>&gt;= len(s)</code>? return s → pass 2 build.
+- <strong>Bug:</strong> both passes need final-run guard (<code>j == len(s)</code>); pass 1 without it → wrong early-exit.
+- Book: single pointer + <strong>lookahead</strong> <code>if (i+1&gt;=len or s[i]!=s[i+1])</code> — no <code>i=j</code> reset, catches last run naturally. Cleaner idiom for run problems.
+- Pattern: <strong>lookahead run-detection</strong> (RLE, compress, grouping).</div><h3 class='sec-h'>1.3 URLify</h3><div class='sec'>- <strong>In-place string growth → edit BACKWARDS.</strong> Forward editing overwrites unread chars.
+- Two pointers both at end: <code>i = trueLength-1</code> reads content, <code>j = len-1</code> writes output.
+- Space → write <code>%20</code> <strong>reversed</strong> (<code>0</code>,<code>2</code>,<code>%</code>) since filling backwards.
+- Buffer size = <strong>trueLength + 2·spaceCount</strong> (each space adds 2 chars). Oversized buffer → junk at front.
+- O(n) time, O(1) space.</div><h3 class='sec-h'>Matrix basics (Python)</h3><div class='sec'>- <code>m[r][c]</code> = row r, col c. <code>len(m)</code> = rows, <code>len(m[0])</code> = cols.
+- Column: fix c, vary r.
+- <strong>Init trap:</strong> <code>[[0]<em>n]</em>n</code> → all rows are the SAME list (<code>b[0] is b[1]</code> True). Reassigning <code>b[0]=[...]</code> hides it; mutating <code>b[0][0]=x</code> changes all rows. Always <code>[[0]*n for _ in range(n)]</code>.
+- Rotation swaps dimensions (A×B → B×A) → <strong>in-place requires square N×N</strong>.</div><h3 class='sec-h'>1.7 Rotate Matrix</h3><div class='sec'>- Rotation formula: <code>(r, c)</code> → <code>(c, n-1-r)</code>.
+- Recipe: <strong>transpose + reverse each row</strong> = 90° clockwise.
+- Transpose in place: swap <code>m[r][c] ↔ m[c][r]</code> with <strong>triangle bounds <code>range(r+1, n)</code></strong> — each pair visited once, no double-swap, diagonal skipped.
+- Copy version = O(n²) space; in-place = <strong>O(1)</strong>. Time O(n²).
+- Python: <code>a, b = b, a</code> tuple swap; <code>row.reverse()</code>.</div><h3 class='sec-h'>1.8 Zero Matrix</h3><div class='sec'>- O(m+n) version: <code>rows</code>/<code>cols</code> <strong>sets</strong> of indices → scan, zero flagged rows, zero flagged cols. O(m·n) time.
+- <strong>O(1) trick: first row + first col = marker scratch space.</strong>
+  - Interior zero at (r,c), r≥1,c≥1 → <code>ma[r][0]=0</code> (row flag), <code>ma[0][c]=0</code> (col flag).
+  - Zero interior rows/cols from markers (r≥1, c≥1 only).
+  - <strong>Zero first row/col LAST</strong> (they hold the markers).
+- Two booleans <code>row0_has_zeros</code> / <code>col0_has_zeros</code> — <strong>independent, never nest</strong> (first-col-only zeros get skipped otherwise).
+- Don&#x27;t write into marker row/col while reading them (pass pollutes its own markers → over-zero).
+- Pattern: <strong>matrix as its own scratch space.</strong></div><h3 class='sec-h'>1.9 String Rotation</h3><div class='sec'>- <strong>The trick:</strong> a rotation of s1 is always a substring of <strong>s1 + s1</strong> → <code>s2 in s1+s1</code> (one isSubstring call).
+- Why: s1 = xy, rotation s2 = yx; yx always appears in xyxy.
+- <strong>Guard: check <code>len(s1) == len(s2)</code> BEFORE doubling</strong> (rotation preserves length; checking after doubling compares 2n vs n).
+- Book also guards empty string (<code>len &gt; 0</code>).
+- O(n) time (isSubstring O(A+B)), O(n) space (doubled string).</div><div class='sec'>---</div><h3 class='sec-h'>Quick lookup</h3><div class='sec'>| # | Technique | Runtime |
+|---|---|---|
+| 1.1 Is Unique | set / bit vector / sort | O(n) |
+| 1.2 Check Permutation | sort or freq count | O(n log n) / O(n) |
+| 1.3 URLify | edit backwards, 2-scan | O(n) |
+| 1.4 Palindrome Perm | ≤1 odd count | O(n) |
+| 1.5 One Away | two-pointer, 1 shift | O(n) |
+| 1.6 String Compression | runs + early exit | O(n) |
+| 1.7 Rotate Matrix | layer 4-way swap | O(n²) |
+| 1.8 Zero Matrix | first row/col flags | O(MN) |
+| 1.9 String Rotation | <code>s2 in s1+s1</code> | O(n) |</div><h3 class='sec-h'>Common pitfalls</h3><div class='sec'>1. <code>+=</code> in loop → quadratic. Use StringBuilder.
+2. Two inputs, one N → mixing sizes.
+3. Forget worst-case hash O(N) collisions.
+4. Off-by-one on in-place string edits.</div></details><details open><summary>03 Linked Lists</summary><h2 class='sec-h'>Linked Lists — Notes</h2><h3 class='sec-h'>Core ideas</h3><div class='sec'>- Sequence of nodes; each points to next (singly) or next+prev (doubly).
+- <strong>No O(1) index access</strong> (unlike array) — finding kth element = walk k nodes.
+- <strong>O(1) insert/delete at head</strong> — the big win over arrays.
+- Access via head reference; changes to head need care (wrap in a LinkedList class or return new head).
+- Interview: know if singly or doubly, and whether you may modify the input.</div><h3 class='sec-h'>Node &amp; basic ops (singly)</h3><div class='sec'>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None</div><div class='sec'>- <strong>Delete node with value d:</strong> handle head specially (head.data == d → return head.next), else walk and unlink <code>prev.next = n.next</code>.
+- <strong>Always check null pointers. Update head/tail when needed.</strong></div><h3 class='sec-h'>The Runner Technique (core pattern)</h3><div class='sec'>- Two pointers moving simultaneously, one ahead of the other.
+- Fast ahead by fixed amount, OR fast hops 2 for slow&#x27;s 1.
+- Classic use: fast moves 2, slow moves 1 → <strong>when fast hits end, slow is at midpoint.</strong>
+- Also used to detect cycles and find kth-to-last.
+- Pattern: <strong>slow/fast pointers</strong>.</div><h3 class='sec-h'>Recursion note</h3><div class='sec'>- Recursive LL solutions take <strong>O(n) space</strong> (call stack depth).
+- Can always be done iteratively (may be more complex).</div><h3 class='sec-h'>Chapter 2 problems at a glance</h3><div class='sec'>| # | Problem | Key technique | Runtime |
+|---|---|---|---|
+| 2.1 | Remove Dups | hash set; no-buffer → two pointers | O(n) / O(n²) |
+| 2.2 | Return Kth to Last | two pointers, offset k | O(n) |
+| 2.3 | Delete Middle Node | copy next into current, skip after | O(1) |
+| 2.4 | Partition | two lists (less/greater), merge | O(n) |
+| 2.5 | Sum Lists | digit-by-digit + carry | O(n) |
+| 2.6 | Palindrome | reverse half / runner + stack | O(n) |
+| 2.7 | Intersection | align by length, walk together | O(n) |
+| 2.8 | Loop Detection | fast/slow, then meeting point → loop start | O(n) |</div><h3 class='sec-h'>POINTER MECHANICS (must internalize — learner struggled here)</h3><div class='sec'>- A linked list &quot;index&quot; = <strong>moving a pointer (sticky note)</strong>, not jumping. <code>curr = curr.next</code> moves the note one box.
+- A node only knows what&#x27;s AFTER it. <strong>No backward</strong> — can&#x27;t delete a node from itself in a singly list.
+- Delete = <code>prev.next = curr.next</code> (sew around the node). Hold TWO pointers: prev + curr.
+- Walk rhythm: on KEEP advance both; on DELETE advance only curr (prev stays — next node might also be dup).
+- Head deletion is special: <code>return head.next</code>.
+- Visual: &quot;grab the arrow of the box before the one being deleted, re-point it past.&quot;</div><h3 class='sec-h'>REVISION REFERENCE — Remove Dups (2.1)</h3><div class='sec'>- <strong>With buffer:</strong> <code>seen</code> set + prev/curr, prev advances only on kept. O(n)/O(n).
+- <strong>No buffer:</strong> nested walk — outer picks value, inner removes matches. O(n²)/O(1).
+- Both match book. Pattern: <strong>two-pointer walk with prev</strong>.</div><h3 class='sec-h'>REVISION REFERENCE — Return Kth to Last (2.2)</h3><div class='sec'>- <strong>Offset technique</strong> (NOT runner): two pointers SAME speed, front starts k ahead. Fixed gap = k → when front hits null, back is kth-to-last. Works any length, no size needed.
+- Runner (2x) finds the MIDPOINT; offset (k ahead) finds kth-from-end — don&#x27;t conflate.
+- Check headstart completion AFTER the loop (<code>if k != 0: return None</code>), NOT inside on <code>kth.next</code> (that breaks valid k==length, since last node&#x27;s next is legitimately null).
+- Convention: k=1 = last → <code>if k &lt;= 0: return None</code> covers 0 and negatives. Confirm 0-vs-1-indexed k with interviewer.
+- O(n) time, O(1) space.</div><h3 class='sec-h'>REVISION REFERENCE — Delete Middle Node (2.3)</h3><div class='sec'>- Given ONLY the node (no head, no prev) → <strong>node-absorption:</strong> copy <code>node.next.value</code> into node, unlink next (<code>node.next = node.next.next</code>). O(1).
+- Fails on TAIL (no next to steal; no prev). Problem excludes first+last.
+- Pattern: &quot;become the next node.&quot;</div></details></section><section id='view-cards' class='view'><details><summary>01 Big O <span class='chip'>21 cards</span></summary><div class='card' onclick='this.classList.toggle("flipped")'><div class='front' id='front'>—</div><div class='back' id='back'>—</div></div><div class='deck-controls'><button onclick='prev()'>◀ Prev</button><button onclick='flip()'>Flip</button><button onclick='next()'>Next ▶</button><button onclick='shuffle()'>Shuffle</button></div><div class='counter' id='counter'></div><script>window._deck = [('What does Big O measure?', "How an algorithm's runtime (or space) grows as the input size N increases — the rate of increase, not exact speed."), ('Which is faster as N grows large: O(N) or O(N²)?', 'O(N). Even if O(N) has a large constant, linear eventually beats quadratic as N grows.'), ('Simplify O(2N).', 'O(N) — drop the constants.'), ('Simplify O(N² + N) and O(N + log N).', 'O(N²) and O(N) — drop the non-dominant terms.'), ('When do you ADD runtimes vs MULTIPLY them?', '"Do this, then do that" → add (O(A + B)). "Do this for each time you do that" → multiply (O(A × B)).'), ('What is the runtime of two sequential loops over one array?', 'O(N) — sequential work adds but the dominant term is still N.'), ('What is the runtime of two nested loops over the same array?', 'O(N²).'), ('What is the runtime of two nested loops over two different arrays A and B?', 'O(A × B) — NOT O(N²), because there are two distinct inputs. A very common mistake.'), ('What is the runtime of a nested loop where j starts at i+1 (unordered pairs)?', "O(N²) — it's about N²/2 pairs, still O(N²)."), ('What is the runtime of binary search, and why?', 'O(log N). Each step halves the problem space, so it takes log₂N steps to get from N down to 1.'), ("Why doesn't the base of a log matter in Big O?", 'Logs of different bases differ only by a constant factor, which is dropped.'), ('Does the base of an exponent matter in Big O?', 'Yes. 2^N vs 8^N differ by a non-constant factor (8^N = (2³)^N = 2^(3N)), so they are different runtimes.'), ('What is the runtime of a recursive function that calls itself twice each time, down to depth N?', 'O(2^N) — O(branches^depth). Not O(N²).'), ('What is the space complexity of that same double-recursive function?', 'O(N) — only one path down the call stack exists at a time, even though there are 2^N total calls.'), ('What is the runtime of fib(n) = fib(n-1) + fib(n-2)?', 'O(2^N). And with memoization (caching results), it becomes O(N).'), ('What is amortized time for ArrayList insertion?', 'O(1) — occasional O(N) resizing costs are spread across all the cheap O(1) inserts.'), ('What is the runtime of a loop that runs until x*x <= n (e.g. isPrime)?', 'O(√n).'), ('A function sums all nodes in a balanced BST. Is it O(log N)?', "No, it's O(N) — it touches every node once. Log N only appears when the search space is halved each step."), ('What is the runtime of factorial(n) with straight recursion n → n-1 → ... → 1?', 'O(n) time (and O(n) space for the stack).'), ('What is the runtime of powersOf2(n) which recurses on n/2?', 'O(log N) — the input is halved each call.'), ("What's the difference between best/worst/expected case and Big O/Omega/Theta?", "Best/worst/expected describe runtime for particular inputs/scenarios. Big O/Omega/Theta describe upper/lower/tight bounds on the runtime. They're independent concepts.")];
+let _i = 0, _order = [];
+function _rnd(a){ return a.map((_,i)=>i).sort(()=>Math.random()-0.5); }
+function _init(){ _order = _rnd(window._deck); _i = 0; render(); }
+function render(){
+  const card = window._deck[_order[_i]];
+  if(!card){ return; }
+  document.getElementById('front').textContent = card[0];
+  document.getElementById('back').textContent = card[1];
+  document.querySelector('.card').classList.remove('flipped');
+  document.getElementById('counter').textContent = (_i+1) + ' / ' + window._deck.length;
+}
+function flip(){ document.querySelector('.card').classList.toggle('flipped'); }
+function next(){ _i = (_i+1) % window._deck.length; render(); }
+function prev(){ _i = (_i-1+window._deck.length) % window._deck.length; render(); }
+function shuffle(){ _i = 0; _order = _rnd(window._deck); render(); }
+_init();
+</script></details><details><summary>02 Arrays And Strings <span class='chip'>13 cards</span></summary><div class='card' onclick='this.classList.toggle("flipped")'><div class='front' id='front'>—</div><div class='back' id='back'>—</div></div><div class='deck-controls'><button onclick='prev()'>◀ Prev</button><button onclick='flip()'>Flip</button><button onclick='next()'>Next ▶</button><button onclick='shuffle()'>Shuffle</button></div><div class='counter' id='counter'></div><script>window._deck = [('What is the average-case lookup time for a hash table? Worst case?', 'O(1) average with a good implementation; O(N) worst case if collisions are heavy.'), ('How does a simple hash table store key/value pairs (implementation)?', 'Array of linked lists. Compute hash code → map to index via hash % array_length → store in the linked list at that index (collisions handled by the list).'), ('What is the amortized insertion time for an ArrayList, and why?', "O(1). When the array is full it doubles in size (O(N) copy), but that happens rarely — total copies to insert N elements are N/2 + N/4 + … + 1 < N, so it's O(1) on average."), ('What is the time complexity of `sentence += w` in a loop over n strings of length x? Why?', 'O(x·n²). Each concatenation copies the entire growing string: x + 2x + 3x + … + nx = O(xn²). StringBuilder avoids this.'), ('What is the complexity with StringBuilder instead?', 'O(x·n) — it collects the strings in a resizable array and copies once at the end.'), ('What technique does Is Unique (1.1) most directly use?', 'A boolean array (or set/bit vector) to mark characters seen; returns false on the first repeat. O(N).'), ('What technique does Check Permutation (1.2) use?', 'Count characters in an array of size 128/256 (ASCII), decrement with the second string; all zero = permutation. O(N).'), ("How does Palindrome Permutation (1.4) check? What's the key insight?", 'Count characters; a palindrome permutation has at most ONE character with an odd count. O(N).'), ("What's the signature trick for String Rotation (1.9)?", 's2 is a rotation of s1 if and only if s2 is a substring of s1 + s1 (using isSubstring once). O(N).'), ("What's the key insight for One Away (1.5)?", "Two pointers; allow at most one insert/remove/replace — when lengths differ by 1 it's insert/remove, when equal it's at most one replace."), ("What's the strategy for Rotate Matrix (1.7)?", 'Rotate layer by layer, swapping 4 cells at a time (top→right→bottom→left) in place. O(N²) time, O(1) space.'), ("What's the trick for Zero Matrix (1.8) to avoid extra space?", 'Use the first row and first column as markers for zero rows/cols instead of allocating a second matrix. O(MN) time.'), ('Why is a balanced-BST hash table alternative useful?', 'O(log N) lookup, potentially less space, and keys can be iterated in sorted order.')];
+let _i = 0, _order = [];
+function _rnd(a){ return a.map((_,i)=>i).sort(()=>Math.random()-0.5); }
+function _init(){ _order = _rnd(window._deck); _i = 0; render(); }
+function render(){
+  const card = window._deck[_order[_i]];
+  if(!card){ return; }
+  document.getElementById('front').textContent = card[0];
+  document.getElementById('back').textContent = card[1];
+  document.querySelector('.card').classList.remove('flipped');
+  document.getElementById('counter').textContent = (_i+1) + ' / ' + window._deck.length;
+}
+function flip(){ document.querySelector('.card').classList.toggle('flipped'); }
+function next(){ _i = (_i+1) % window._deck.length; render(); }
+function prev(){ _i = (_i-1+window._deck.length) % window._deck.length; render(); }
+function shuffle(){ _i = 0; _order = _rnd(window._deck); render(); }
+_init();
+</script></details><details><summary>03 Linked Lists <span class='chip'>10 cards</span></summary><div class='card' onclick='this.classList.toggle("flipped")'><div class='front' id='front'>—</div><div class='back' id='back'>—</div></div><div class='deck-controls'><button onclick='prev()'>◀ Prev</button><button onclick='flip()'>Flip</button><button onclick='next()'>Next ▶</button><button onclick='shuffle()'>Shuffle</button></div><div class='counter' id='counter'></div><script>window._deck = [("What's the time to access the kth element of a linked list?", 'O(k) — must walk k nodes. No O(1) index access like an array.'), ("What operations are O(1) on a linked list that aren't on an array?", 'Insert and delete at the head (given the node, deletion is O(1)).'), ('What is the Runner Technique?', 'Two pointers moving simultaneously, one ahead of the other. Fast pointer hops 2 for every 1 hop of slow → when fast hits the end, slow is at the midpoint.'), ("What's the time to delete a node with value d from a singly linked list?", 'O(n) — walk to find it, unlink prev.next = n.next. Special-case the head (return head.next).'), ("What's a key risk when accessing a list via a bare head reference?", 'If head changes, other references still point to the old head. Wrap in a LinkedList class or return the new head.'), ('What is the space cost of recursive linked list solutions?', 'O(n) — call stack depth n.'), ('How does the two-pointer (offset) technique find kth-to-last?', 'Move one pointer k ahead, then advance both — when the front hits null, the back is at kth-to-last.'), ('How do you delete a middle node given ONLY that node (2.3)?', "Copy the next node's data into the current node, then unlink the next node (current.next = current.next.next). O(1) but can't delete the last node."), ('How do you detect a cycle in a linked list (2.8)?', "Fast/slow pointers. If they meet, there's a cycle. Then: move one pointer back to head, advance both one step — they meet at the loop's start."), ('What does the fast/slow "meeting point → loop start" trick rely on?', 'The distance from head to loop start equals the distance from the meeting point around the loop back to the loop start.')];
+let _i = 0, _order = [];
+function _rnd(a){ return a.map((_,i)=>i).sort(()=>Math.random()-0.5); }
+function _init(){ _order = _rnd(window._deck); _i = 0; render(); }
+function render(){
+  const card = window._deck[_order[_i]];
+  if(!card){ return; }
+  document.getElementById('front').textContent = card[0];
+  document.getElementById('back').textContent = card[1];
+  document.querySelector('.card').classList.remove('flipped');
+  document.getElementById('counter').textContent = (_i+1) + ' / ' + window._deck.length;
+}
+function flip(){ document.querySelector('.card').classList.toggle('flipped'); }
+function next(){ _i = (_i+1) % window._deck.length; render(); }
+function prev(){ _i = (_i-1+window._deck.length) % window._deck.length; render(); }
+function shuffle(){ _i = 0; _order = _rnd(window._deck); render(); }
+_init();
+</script></details></section><section id='view-quiz' class='view'><div class='quiz-area'><div class='q' id='q'></div><input id='answer' placeholder='Type your answer' onkeydown='if(event.key==="Enter")check()'><div><button onclick='check()'>Check</button> <button onclick='reveal()'>Reveal</button> <button onclick='nextQ()'>Next</button></div><div class='a' id='a'></div><div class='counter' id='score'></div></div><script>window._quiz = [('What does Big O measure?', "How an algorithm's runtime (or space) grows as the input size N increases — the rate of increase, not exact speed."), ('Which is faster as N grows large: O(N) or O(N²)?', 'O(N). Even if O(N) has a large constant, linear eventually beats quadratic as N grows.'), ('Simplify O(2N).', 'O(N) — drop the constants.'), ('Simplify O(N² + N) and O(N + log N).', 'O(N²) and O(N) — drop the non-dominant terms.'), ('When do you ADD runtimes vs MULTIPLY them?', '"Do this, then do that" → add (O(A + B)). "Do this for each time you do that" → multiply (O(A × B)).'), ('What is the runtime of two sequential loops over one array?', 'O(N) — sequential work adds but the dominant term is still N.'), ('What is the runtime of two nested loops over the same array?', 'O(N²).'), ('What is the runtime of two nested loops over two different arrays A and B?', 'O(A × B) — NOT O(N²), because there are two distinct inputs. A very common mistake.'), ('What is the runtime of a nested loop where j starts at i+1 (unordered pairs)?', "O(N²) — it's about N²/2 pairs, still O(N²)."), ('What is the runtime of binary search, and why?', 'O(log N). Each step halves the problem space, so it takes log₂N steps to get from N down to 1.'), ("Why doesn't the base of a log matter in Big O?", 'Logs of different bases differ only by a constant factor, which is dropped.'), ('Does the base of an exponent matter in Big O?', 'Yes. 2^N vs 8^N differ by a non-constant factor (8^N = (2³)^N = 2^(3N)), so they are different runtimes.'), ('What is the runtime of a recursive function that calls itself twice each time, down to depth N?', 'O(2^N) — O(branches^depth). Not O(N²).'), ('What is the space complexity of that same double-recursive function?', 'O(N) — only one path down the call stack exists at a time, even though there are 2^N total calls.'), ('What is the runtime of fib(n) = fib(n-1) + fib(n-2)?', 'O(2^N). And with memoization (caching results), it becomes O(N).'), ('What is amortized time for ArrayList insertion?', 'O(1) — occasional O(N) resizing costs are spread across all the cheap O(1) inserts.'), ('What is the runtime of a loop that runs until x*x <= n (e.g. isPrime)?', 'O(√n).'), ('A function sums all nodes in a balanced BST. Is it O(log N)?', "No, it's O(N) — it touches every node once. Log N only appears when the search space is halved each step."), ('What is the runtime of factorial(n) with straight recursion n → n-1 → ... → 1?', 'O(n) time (and O(n) space for the stack).'), ('What is the runtime of powersOf2(n) which recurses on n/2?', 'O(log N) — the input is halved each call.'), ("What's the difference between best/worst/expected case and Big O/Omega/Theta?", "Best/worst/expected describe runtime for particular inputs/scenarios. Big O/Omega/Theta describe upper/lower/tight bounds on the runtime. They're independent concepts."), ('What is the average-case lookup time for a hash table? Worst case?', 'O(1) average with a good implementation; O(N) worst case if collisions are heavy.'), ('How does a simple hash table store key/value pairs (implementation)?', 'Array of linked lists. Compute hash code → map to index via hash % array_length → store in the linked list at that index (collisions handled by the list).'), ('What is the amortized insertion time for an ArrayList, and why?', "O(1). When the array is full it doubles in size (O(N) copy), but that happens rarely — total copies to insert N elements are N/2 + N/4 + … + 1 < N, so it's O(1) on average."), ('What is the time complexity of `sentence += w` in a loop over n strings of length x? Why?', 'O(x·n²). Each concatenation copies the entire growing string: x + 2x + 3x + … + nx = O(xn²). StringBuilder avoids this.'), ('What is the complexity with StringBuilder instead?', 'O(x·n) — it collects the strings in a resizable array and copies once at the end.'), ('What technique does Is Unique (1.1) most directly use?', 'A boolean array (or set/bit vector) to mark characters seen; returns false on the first repeat. O(N).'), ('What technique does Check Permutation (1.2) use?', 'Count characters in an array of size 128/256 (ASCII), decrement with the second string; all zero = permutation. O(N).'), ("How does Palindrome Permutation (1.4) check? What's the key insight?", 'Count characters; a palindrome permutation has at most ONE character with an odd count. O(N).'), ("What's the signature trick for String Rotation (1.9)?", 's2 is a rotation of s1 if and only if s2 is a substring of s1 + s1 (using isSubstring once). O(N).'), ("What's the key insight for One Away (1.5)?", "Two pointers; allow at most one insert/remove/replace — when lengths differ by 1 it's insert/remove, when equal it's at most one replace."), ("What's the strategy for Rotate Matrix (1.7)?", 'Rotate layer by layer, swapping 4 cells at a time (top→right→bottom→left) in place. O(N²) time, O(1) space.'), ("What's the trick for Zero Matrix (1.8) to avoid extra space?", 'Use the first row and first column as markers for zero rows/cols instead of allocating a second matrix. O(MN) time.'), ('Why is a balanced-BST hash table alternative useful?', 'O(log N) lookup, potentially less space, and keys can be iterated in sorted order.'), ("What's the time to access the kth element of a linked list?", 'O(k) — must walk k nodes. No O(1) index access like an array.'), ("What operations are O(1) on a linked list that aren't on an array?", 'Insert and delete at the head (given the node, deletion is O(1)).'), ('What is the Runner Technique?', 'Two pointers moving simultaneously, one ahead of the other. Fast pointer hops 2 for every 1 hop of slow → when fast hits the end, slow is at the midpoint.'), ("What's the time to delete a node with value d from a singly linked list?", 'O(n) — walk to find it, unlink prev.next = n.next. Special-case the head (return head.next).'), ("What's a key risk when accessing a list via a bare head reference?", 'If head changes, other references still point to the old head. Wrap in a LinkedList class or return the new head.'), ('What is the space cost of recursive linked list solutions?', 'O(n) — call stack depth n.'), ('How does the two-pointer (offset) technique find kth-to-last?', 'Move one pointer k ahead, then advance both — when the front hits null, the back is at kth-to-last.'), ('How do you delete a middle node given ONLY that node (2.3)?', "Copy the next node's data into the current node, then unlink the next node (current.next = current.next.next). O(1) but can't delete the last node."), ('How do you detect a cycle in a linked list (2.8)?', "Fast/slow pointers. If they meet, there's a cycle. Then: move one pointer back to head, advance both one step — they meet at the loop's start."), ('What does the fast/slow "meeting point → loop start" trick rely on?', 'The distance from head to loop start equals the distance from the meeting point around the loop back to the loop start.')];
+let _qi = 0, _qorder = [], _correct = 0, _total = 0;
+_qorder = window._quiz.map((_,i)=>i).sort(()=>Math.random()-0.5);
+function showQ(){
+  const c = window._quiz[_qorder[_qi]];
+  document.getElementById('q').textContent = c[0];
+  document.getElementById('answer').value = '';
+  const a = document.getElementById('a');
+  a.className = 'a'; a.textContent = '';
+  document.getElementById('score').textContent = 'Score: ' + _correct + '/' + _total;
+}
+function check(){
+  const c = window._quiz[_qorder[_qi]];
+  const ans = document.getElementById('answer').value.trim().toLowerCase();
+  const key = c[1].split(/\n/)[0].trim().toLowerCase();
+  _total++;
+  const a = document.getElementById('a');
+  a.classList.add('show');
+  const ok = key.length > 0 && (key.includes(ans) || ans.includes(key.split(' ')[0]));
+  if (ok) { _correct++; a.className = 'a show correct'; a.textContent = '✓ Correct: ' + c[1]; }
+  else { a.className = 'a show incorrect'; a.textContent = '✗ Expected: ' + c[1]; }
+  document.getElementById('score').textContent = 'Score: ' + _correct + '/' + _total;
+}
+function reveal(){
+  const c = window._quiz[_qorder[_qi]];
+  const a = document.getElementById('a');
+  a.classList.add('show'); a.className = 'a show';
+  a.textContent = 'Answer: ' + c[1];
+}
+function nextQ(){ _qi = (_qi+1) % window._quiz.length; showQ(); }
+showQ();
+</script></section><section id='view-print' class='view'><h2>01 Big O</h2><h2 class='sec-h'>Big O — Condensed Notes</h2><h3 class='sec-h'>Key ideas</h3><div class='sec'>- <strong>Big O = how runtime scales</strong> with input N. Rate of increase, not speed.
+- Drop constants: O(2N) → O(N). O(N) can be slower than O(N²) at small N.
+- Drop non-dominant: O(N² + N) → O(N²), O(N + log N) → O(N).
+- Space = memory too, <strong>including recursion call stack</strong>.
+- Order: <strong>O(1) &lt; O(log N) &lt; O(N) &lt; O(N log N) &lt; O(N²) &lt; O(2^N) &lt; O(N!)</strong>
+- Interview meaning = <strong>tightest</strong> bound, not academic upper bound.</div><h3 class='sec-h'>Details</h3><h4 class='sec-h'>How to compute</h4><div class='sec'>1. Count the work per step (usually O(1) per iteration).
+2. Identify loops: sequential loops <strong>add</strong> (O(A + B)), nested loops <strong>multiply</strong> (O(A × B)).
+3. &quot;Do this, then do that&quot; → add. &quot;Do this <em>for each time</em> you do that&quot; → multiply.</div><h4 class='sec-h'>Best / Worst / Expected case</h4><div class='sec'>- Three ways to describe runtime for specific inputs (e.g. quicksort: best O(N), worst O(N²), expected O(N log N)).
+- Rarely discuss best case (any algorithm can be special-cased to O(1)).
+- Expected ≈ worst for most algorithms; sometimes differ — describe both.
+- Best/worst/expected ≠ big O/omega/theta. The former describe scenarios/inputs; the latter describe bounds (upper/lower/tight). Don&#x27;t muddle them.</div><h4 class='sec-h'>Space complexity</h4><div class='sec'>- Creating an array of size N → O(N) space; N×N 2D array → O(N²).
+- Recursion uses stack space: <code>sum(n)</code> recursing n deep = O(n) space. But N sequential calls that finish (not on stack simultaneously) = O(1) space.</div><h4 class='sec-h'>Amortized time (ArrayList example)</h4><div class='sec'>- When ArrayList doubles capacity: most inserts O(1), occasional insert O(N) (copy all elements).
+- Sum of doublings 1+2+4+...+X ≈ 2X, so X inserts total O(2X) → <strong>amortized O(1) per insert</strong>.</div><h4 class='sec-h'>Log N runtimes</h4><div class='sec'>- <strong>Binary search: halve the problem space each step → O(log N).</strong> 2^k = N → k = log₂N.
+- Same reason finding in a balanced BST is O(log N).
+- Log base doesn&#x27;t matter for Big O (differ by constant factor). Exponent base DOES matter (2^N vs 8^N differ hugely).</div><h4 class='sec-h'>Recursive runtimes — critical pattern</h4><div class='sec'>- <strong>Multiple branches → O(branches^depth)</strong> (commonly O(2^N)).
+- <code>f(n) = f(n-1) + f(n-1)</code> → <strong>O(2^N)</strong>, NOT O(N²). Common mistake!
+- Space = O(N) (one path on stack at a time).
+- <code>fib(n-1) + fib(n-2)</code> → O(2^N); <strong>memoization → O(N)</strong>.</div><h4 class='sec-h'>Two-variable runtimes</h4><div class='sec'>- Two different inputs A, B: nested loops = O(A×B), NOT O(N²). Keep both variables.
+- When a problem has &quot;length of string&quot; and &quot;length of array&quot;, use distinct names (s for string length, a for array length) to avoid the classic N-mixing error.</div><h3 class='sec-h'>Common pitfalls</h3><div class='sec'>1. Saying a double-recursive call is O(N²) — it&#x27;s O(2^N).
+2. Collapsing two different inputs to one N.
+3. Forgetting recursion stack space in space complexity.
+4. Adding constants back in (&quot;it&#x27;s O(2N) so it&#x27;s more precise&quot;) — no, it&#x27;s O(N).
+5. Assuming a BST always means log N — <code>sum(tree nodes)</code> is O(N), log only appears with halving search.
+6. <code>isPrime</code> loop to <code>x*x &lt;= n</code> → O(√n), not O(n).</div><h3 class='sec-h'>Key examples &amp; answers</h3><div class='sec'>- Two sequential loops over array → O(N)
+- Nested loops over same array → O(N²)
+- Nested loop <code>j = i+1</code> (unordered pairs) → O(N²) (≈N²/2)
+- Nested loops over two arrays A,B → O(A×B)
+- Reversing array (loop to N/2) → O(N)
+- Sorting each of A strings (length S) then sorting array → O(A·S·(log A + log S))
+- Summing all nodes in balanced BST → O(N)
+- isPrime → O(√n)
+- factorial(n) → O(n)
+- permutation of string (n chars) → O(n²·n!)
+- fib(n) → O(2^N); with memo → O(N)
+- powersOf2(n) (halving) → O(log N)</div><h3 class='sec-h'>Practice problems (from book, Vl.1–Vl.12) — try before looking</h3><div class='sec'>1. product(a,b) loop b times → O(b)
+2. power(a,b) recursive b calls → O(b)
+3. mod(a,b) constant work → O(1)
+4. div(a,b) while sum&lt;=a → O(a/b)
+5. sqrt helper binary search 1..n → O(log n)
+6. sqrt guessing 1..√n → O(√n)
+7. Unbalanced BST find → O(N) worst
+8. Search non-BST binary tree → O(N)
+9. copyArray using appendToNew → O(N²)
+10. sumDigits halving n by 10 → O(log n) (base 10 → digits count)
+11. printSortedStrings k length, 26 chars → O(k·26^k)
+12. intersection (mergesort b + binary search per a) → O(a log a + b log b) (dominant mergesort terms)</div><h3 class='sec-h'>ELI5 explanation (if needed)</h3><div class='sec'>Big O answers: &quot;If I make the input twice as big, does the algorithm take ~twice as long (O(N)), or 4× as long (O(N²)), or the same time (O(1))?&quot; It&#x27;s like asking how a recipe&#x27;s cooking time changes when you double the ingredients — linear scaling (twice the ingredients, twice the time) vs quadratic (twice the ingredients, 4× the time) vs constant (still 10 min to boil water).</div><h3 class='sec-h'>REVISION REFERENCE (quiz misses — review before interviews)</h3><h4 class='sec-h'>Space complexity (was weak)</h4><div class='sec'>- Space = <strong>depth of recursion tree</strong>, NOT total calls.
+- Rope-ladder mental model: hold whole path root→leaf at once.
+- Recursion N deep = <strong>O(N) space</strong>, even with zero allocation.
+- N calls finishing one-by-one (not on stack together) = <strong>O(1)</strong>.
+- <code>sum(n)</code> N deep → O(N); <code>pairSum</code> in loop → O(1). Array N → O(N), N×N → O(N²).</div><h4 class='sec-h'>Recursive runtime pattern (was uncertain)</h4><div class='sec'>- <strong>b calls, depth d → O(b^d).</strong> Two branches, depth N → O(2^N).
+- Call tree: levels 2⁰, 2¹, 2²…; N levels → last = 2^N.
+- Double recursion is <strong>exponential</strong>, not O(N²).
+- One branch <code>f(n-1)</code> → <strong>O(N)</strong> time, <strong>O(N)</strong> space.
+- <strong>KEY:</strong> depth matters. Balanced tree depth = log N → 2^(log N) = <strong>O(N)</strong>, not exponential!</div><h4 class='sec-h'>&quot;Don&#x27;t trust tree instincts&quot; trap</h4><div class='sec'>- <code>sum = sum(left) + value + sum(right)</code> touches each node once → <strong>O(N)</strong>, not O(log N).
+- log N only when search space <strong>halved</strong> per step (search), not when visiting every node.
+- 2^N only when depth = N (input shrinks by 1). Input halves → depth log N → linear.</div><h4 class='sec-h'>Depth of a tree</h4><div class='sec'>- Depth = generations root→deepest leaf. Balanced N=8 → depth 3 (levels 1,2,4,8). Degenerate → depth 7.
+- <strong>Balanced: depth log N. Degenerate: depth ≈ N.</strong>
+- Traverse/sum: time <strong>O(N)</strong> either way; space follows depth → O(log N) vs O(N).</div><h4 class='sec-h'>Two-input trap</h4><div class='sec'>- Two inputs A, B nested → <strong>O(A×B)</strong>, NOT O(N²).
+- Name them distinctly (s, a) — mixing N causes the &quot;sort strings then sort array&quot; error.</div><h2>02 Arrays And Strings</h2><h2 class='sec-h'>Arrays and Strings — Notes (CHAPTER 1 COMPLETE ✅)</h2><h3 class='sec-h'>Core toolkit</h3><div class='sec'>- Arrays ⇄ strings <strong>interchangeable</strong> — same techniques.
+- 3 structures to know cold: <strong>hash table, ArrayList, StringBuilder</strong>.
+- Problems reduce to: <strong>frequency count, two pointers, sliding window, in-place edit</strong>.</div><h3 class='sec-h'>Hash table</h3><div class='sec'>- Array of linked lists + hash fn: hash → <code>hash % length</code> → list at index (collisions).
+- Lookup: <strong>avg O(1)</strong>, worst O(N) (bad collisions).
+- BST alternative → O(log N) lookup, sorted keys.
+- Memory: coat-check — ticket number → exact hook.</div><h3 class='sec-h'>ArrayList</h3><div class='sec'>- Doubles when full. <strong>Amortized insert O(1)</strong> (occasional O(N) copy amortized).
+- N/2 + N/4 + … + 1 &lt; N total copies.
+- Memory: half-steps 0.5+0.25+0.125… never reach 1 km.</div><h3 class='sec-h'>StringBuilder</h3><div class='sec'>- <code>str += w</code> in loop copies whole string each time → <strong>O(x·n²)</strong>.
+- StringBuilder: append to buffer, copy once → <strong>O(x·n)</strong>.
+- Use whenever <strong>building</strong> a string.</div><div class='sec'>---</div><h3 class='sec-h'>1.1 Is Unique — solutions ladder</h3><div class='sec'>| Approach | Time | Space | Use when |
+|---|---|---|---|
+| Pairwise <code>j=i+1</code> | O(n²) | O(1) | <strong>no extra structures allowed</strong> |
+| Set presence | O(n) | O(1) | default |
+| Bit vector | O(n) | O(1) | lowercase a–z |</div><div class='sec'>- Bit vector: <code>bit = 1 &lt;&lt; (ord(c)-ord(&#x27;a&#x27;))</code>; <code>checker &amp; bit</code> = <strong>check</strong>, <code>checker |= bit</code> = <strong>set</strong>.
+- <strong>Space trap:</strong> dict over chars = O(1) space (bounded by alphabet), NOT O(n).
+- Pattern: small fixed boolean set → pack into int. Recurs in Ch5/DP bitmasks.
+- State in interview: &quot;assuming ASCII&quot;.
+- Book = identical (same bit ops). I added the set version (book skips to bit vector). ✓</div><h3 class='sec-h'>1.2 Check Permutation</h3><div class='sec'>- <strong>Existence ≠ counts.</strong> Same multiset = letters AND counts.
+- Kills &quot;existence&quot; answers: <code>(&quot;aab&quot;,&quot;abb&quot;)</code> → False. Always include this test.
+- Solutions:
+  1. <strong>Sort</strong>: <code>sorted(s1)==sorted(s2)</code> — O(n log n), clean.
+  2. <strong>Freq count</strong>: count s1, decrement on s2, negative → False — O(n), O(1).
+- <code>c in s2</code> in loop = <strong>O(n·m)</strong> (substring scan), not O(n).
+- Gap: ask first — case-sensitive? whitespace? (&quot;I assume ASCII, case-sensitive.&quot;)
+- Book = identical (sort + <code>int[128]</code> count). ✓</div><h3 class='sec-h'>1.4 Palindrome Permutation</h3><div class='sec'>- Rule: <strong>at most ONE odd count.</strong>
+- Why: every letter needs a twin; only middle unmatched.
+- 0 odds (even len) ✓, 1 odd (odd len, it&#x27;s the middle) ✓, 2+ ✗.
+- Solutions: dict count → <code>odd_count &lt;= 1</code>. Or <strong>XOR toggle</strong> bits → count set bits.
+- <strong>Book trick:</strong> <code>(n &amp; (n-1)) == 0</code> = &quot;exactly one bit set&quot; (cleaner than counting).
+- Ignore non-letters via map→-1 (book), not just <code>.replace(&quot; &quot;,&quot;&quot;)</code>.</div><h3 class='sec-h'>1.5 One Away</h3><div class='sec'>- <strong>Two-pointer, one allowed shift.</strong> <code>abs(len diff) &gt; 1</code> → False.
+- Pointer rules (memorize):
+  1. <strong>Match</strong> → advance both.
+  2. <strong>Diff, equal len</strong> (replace) → advance both, +1 edit.
+  3. <strong>Diff, len diff 1</strong> (insert/remove) → advance <strong>only the longer</strong>, +1 edit.
+- <strong>Zero edits allowed</strong> → check <code>edits &lt;= 1</code>, never <code>== 1</code>.
+- Book dispatches by length (<code>==</code>→replace, <code>±1</code>→insert) — cleaner than mid-loop branch. Runtime = O(shorter).
+- Pitfalls: index-by-index breaks (shift); forgetting to advance on <strong>match</strong> = infinite loop; verify test expectations (&quot;pale&quot;→&quot;plea&quot; is 2 edits).</div><h3 class='sec-h'>1.6 String Compression</h3><div class='sec'>- <strong>Consecutive runs</strong> (i/j window), NOT total counts — hashmap is wrong, order matters.
+- Per-run length: <strong>1 + len(str(count))</strong> (handles a100 → 4 chars).
+- Two-pass: pass 1 compute <code>compress_len</code> (cheap) → <code>&gt;= len(s)</code>? return s → pass 2 build.
+- <strong>Bug:</strong> both passes need final-run guard (<code>j == len(s)</code>); pass 1 without it → wrong early-exit.
+- Book: single pointer + <strong>lookahead</strong> <code>if (i+1&gt;=len or s[i]!=s[i+1])</code> — no <code>i=j</code> reset, catches last run naturally. Cleaner idiom for run problems.
+- Pattern: <strong>lookahead run-detection</strong> (RLE, compress, grouping).</div><h3 class='sec-h'>1.3 URLify</h3><div class='sec'>- <strong>In-place string growth → edit BACKWARDS.</strong> Forward editing overwrites unread chars.
+- Two pointers both at end: <code>i = trueLength-1</code> reads content, <code>j = len-1</code> writes output.
+- Space → write <code>%20</code> <strong>reversed</strong> (<code>0</code>,<code>2</code>,<code>%</code>) since filling backwards.
+- Buffer size = <strong>trueLength + 2·spaceCount</strong> (each space adds 2 chars). Oversized buffer → junk at front.
+- O(n) time, O(1) space.</div><h3 class='sec-h'>Matrix basics (Python)</h3><div class='sec'>- <code>m[r][c]</code> = row r, col c. <code>len(m)</code> = rows, <code>len(m[0])</code> = cols.
+- Column: fix c, vary r.
+- <strong>Init trap:</strong> <code>[[0]<em>n]</em>n</code> → all rows are the SAME list (<code>b[0] is b[1]</code> True). Reassigning <code>b[0]=[...]</code> hides it; mutating <code>b[0][0]=x</code> changes all rows. Always <code>[[0]*n for _ in range(n)]</code>.
+- Rotation swaps dimensions (A×B → B×A) → <strong>in-place requires square N×N</strong>.</div><h3 class='sec-h'>1.7 Rotate Matrix</h3><div class='sec'>- Rotation formula: <code>(r, c)</code> → <code>(c, n-1-r)</code>.
+- Recipe: <strong>transpose + reverse each row</strong> = 90° clockwise.
+- Transpose in place: swap <code>m[r][c] ↔ m[c][r]</code> with <strong>triangle bounds <code>range(r+1, n)</code></strong> — each pair visited once, no double-swap, diagonal skipped.
+- Copy version = O(n²) space; in-place = <strong>O(1)</strong>. Time O(n²).
+- Python: <code>a, b = b, a</code> tuple swap; <code>row.reverse()</code>.</div><h3 class='sec-h'>1.8 Zero Matrix</h3><div class='sec'>- O(m+n) version: <code>rows</code>/<code>cols</code> <strong>sets</strong> of indices → scan, zero flagged rows, zero flagged cols. O(m·n) time.
+- <strong>O(1) trick: first row + first col = marker scratch space.</strong>
+  - Interior zero at (r,c), r≥1,c≥1 → <code>ma[r][0]=0</code> (row flag), <code>ma[0][c]=0</code> (col flag).
+  - Zero interior rows/cols from markers (r≥1, c≥1 only).
+  - <strong>Zero first row/col LAST</strong> (they hold the markers).
+- Two booleans <code>row0_has_zeros</code> / <code>col0_has_zeros</code> — <strong>independent, never nest</strong> (first-col-only zeros get skipped otherwise).
+- Don&#x27;t write into marker row/col while reading them (pass pollutes its own markers → over-zero).
+- Pattern: <strong>matrix as its own scratch space.</strong></div><h3 class='sec-h'>1.9 String Rotation</h3><div class='sec'>- <strong>The trick:</strong> a rotation of s1 is always a substring of <strong>s1 + s1</strong> → <code>s2 in s1+s1</code> (one isSubstring call).
+- Why: s1 = xy, rotation s2 = yx; yx always appears in xyxy.
+- <strong>Guard: check <code>len(s1) == len(s2)</code> BEFORE doubling</strong> (rotation preserves length; checking after doubling compares 2n vs n).
+- Book also guards empty string (<code>len &gt; 0</code>).
+- O(n) time (isSubstring O(A+B)), O(n) space (doubled string).</div><div class='sec'>---</div><h3 class='sec-h'>Quick lookup</h3><div class='sec'>| # | Technique | Runtime |
+|---|---|---|
+| 1.1 Is Unique | set / bit vector / sort | O(n) |
+| 1.2 Check Permutation | sort or freq count | O(n log n) / O(n) |
+| 1.3 URLify | edit backwards, 2-scan | O(n) |
+| 1.4 Palindrome Perm | ≤1 odd count | O(n) |
+| 1.5 One Away | two-pointer, 1 shift | O(n) |
+| 1.6 String Compression | runs + early exit | O(n) |
+| 1.7 Rotate Matrix | layer 4-way swap | O(n²) |
+| 1.8 Zero Matrix | first row/col flags | O(MN) |
+| 1.9 String Rotation | <code>s2 in s1+s1</code> | O(n) |</div><h3 class='sec-h'>Common pitfalls</h3><div class='sec'>1. <code>+=</code> in loop → quadratic. Use StringBuilder.
+2. Two inputs, one N → mixing sizes.
+3. Forget worst-case hash O(N) collisions.
+4. Off-by-one on in-place string edits.</div><h2>03 Linked Lists</h2><h2 class='sec-h'>Linked Lists — Notes</h2><h3 class='sec-h'>Core ideas</h3><div class='sec'>- Sequence of nodes; each points to next (singly) or next+prev (doubly).
+- <strong>No O(1) index access</strong> (unlike array) — finding kth element = walk k nodes.
+- <strong>O(1) insert/delete at head</strong> — the big win over arrays.
+- Access via head reference; changes to head need care (wrap in a LinkedList class or return new head).
+- Interview: know if singly or doubly, and whether you may modify the input.</div><h3 class='sec-h'>Node &amp; basic ops (singly)</h3><div class='sec'>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None</div><div class='sec'>- <strong>Delete node with value d:</strong> handle head specially (head.data == d → return head.next), else walk and unlink <code>prev.next = n.next</code>.
+- <strong>Always check null pointers. Update head/tail when needed.</strong></div><h3 class='sec-h'>The Runner Technique (core pattern)</h3><div class='sec'>- Two pointers moving simultaneously, one ahead of the other.
+- Fast ahead by fixed amount, OR fast hops 2 for slow&#x27;s 1.
+- Classic use: fast moves 2, slow moves 1 → <strong>when fast hits end, slow is at midpoint.</strong>
+- Also used to detect cycles and find kth-to-last.
+- Pattern: <strong>slow/fast pointers</strong>.</div><h3 class='sec-h'>Recursion note</h3><div class='sec'>- Recursive LL solutions take <strong>O(n) space</strong> (call stack depth).
+- Can always be done iteratively (may be more complex).</div><h3 class='sec-h'>Chapter 2 problems at a glance</h3><div class='sec'>| # | Problem | Key technique | Runtime |
+|---|---|---|---|
+| 2.1 | Remove Dups | hash set; no-buffer → two pointers | O(n) / O(n²) |
+| 2.2 | Return Kth to Last | two pointers, offset k | O(n) |
+| 2.3 | Delete Middle Node | copy next into current, skip after | O(1) |
+| 2.4 | Partition | two lists (less/greater), merge | O(n) |
+| 2.5 | Sum Lists | digit-by-digit + carry | O(n) |
+| 2.6 | Palindrome | reverse half / runner + stack | O(n) |
+| 2.7 | Intersection | align by length, walk together | O(n) |
+| 2.8 | Loop Detection | fast/slow, then meeting point → loop start | O(n) |</div><h3 class='sec-h'>POINTER MECHANICS (must internalize — learner struggled here)</h3><div class='sec'>- A linked list &quot;index&quot; = <strong>moving a pointer (sticky note)</strong>, not jumping. <code>curr = curr.next</code> moves the note one box.
+- A node only knows what&#x27;s AFTER it. <strong>No backward</strong> — can&#x27;t delete a node from itself in a singly list.
+- Delete = <code>prev.next = curr.next</code> (sew around the node). Hold TWO pointers: prev + curr.
+- Walk rhythm: on KEEP advance both; on DELETE advance only curr (prev stays — next node might also be dup).
+- Head deletion is special: <code>return head.next</code>.
+- Visual: &quot;grab the arrow of the box before the one being deleted, re-point it past.&quot;</div><h3 class='sec-h'>REVISION REFERENCE — Remove Dups (2.1)</h3><div class='sec'>- <strong>With buffer:</strong> <code>seen</code> set + prev/curr, prev advances only on kept. O(n)/O(n).
+- <strong>No buffer:</strong> nested walk — outer picks value, inner removes matches. O(n²)/O(1).
+- Both match book. Pattern: <strong>two-pointer walk with prev</strong>.</div><h3 class='sec-h'>REVISION REFERENCE — Return Kth to Last (2.2)</h3><div class='sec'>- <strong>Offset technique</strong> (NOT runner): two pointers SAME speed, front starts k ahead. Fixed gap = k → when front hits null, back is kth-to-last. Works any length, no size needed.
+- Runner (2x) finds the MIDPOINT; offset (k ahead) finds kth-from-end — don&#x27;t conflate.
+- Check headstart completion AFTER the loop (<code>if k != 0: return None</code>), NOT inside on <code>kth.next</code> (that breaks valid k==length, since last node&#x27;s next is legitimately null).
+- Convention: k=1 = last → <code>if k &lt;= 0: return None</code> covers 0 and negatives. Confirm 0-vs-1-indexed k with interviewer.
+- O(n) time, O(1) space.</div><h3 class='sec-h'>REVISION REFERENCE — Delete Middle Node (2.3)</h3><div class='sec'>- Given ONLY the node (no head, no prev) → <strong>node-absorption:</strong> copy <code>node.next.value</code> into node, unlink next (<code>node.next = node.next.next</code>). O(1).
+- Fails on TAIL (no next to steal; no prev). Problem excludes first+last.
+- Pattern: &quot;become the next node.&quot;</div></section></main>
+<script>
+document.querySelectorAll('nav button[data-view]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav button[data-view]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + b.dataset.view).classList.add('active');
+  });
+});
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('main details').forEach(d => {
+    d.hidden = q && !d.textContent.toLowerCase().includes(q);
+  });
+});
+</script>
+</body>
+</html>
