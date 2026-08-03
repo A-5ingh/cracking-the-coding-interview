@@ -1,4 +1,4 @@
-# Arrays and Strings — Notes
+# Arrays and Strings — Notes (CHAPTER 1 COMPLETE ✅)
 
 ## Core toolkit
 - Arrays ⇄ strings **interchangeable** — same techniques.
@@ -101,6 +101,13 @@
 - Two booleans `row0_has_zeros` / `col0_has_zeros` — **independent, never nest** (first-col-only zeros get skipped otherwise).
 - Don't write into marker row/col while reading them (pass pollutes its own markers → over-zero).
 - Pattern: **matrix as its own scratch space.**
+
+## 1.9 String Rotation
+- **The trick:** a rotation of s1 is always a substring of **s1 + s1** → `s2 in s1+s1` (one isSubstring call).
+- Why: s1 = xy, rotation s2 = yx; yx always appears in xyxy.
+- **Guard: check `len(s1) == len(s2)` BEFORE doubling** (rotation preserves length; checking after doubling compares 2n vs n).
+- Book also guards empty string (`len > 0`).
+- O(n) time (isSubstring O(A+B)), O(n) space (doubled string).
 
 ---
 

@@ -5,7 +5,7 @@
   "units": {
     "big-o": { "status": "quizzed", "tier": 1 },
     "technical-questions-strategy": { "status": "not-started", "tier": 1 },
-    "arrays-and-strings": { "status": "in-progress", "tier": 1 },
+    "arrays-and-strings": { "status": "quizzed", "tier": 1 },
     "linked-lists": { "status": "not-started", "tier": 1 },
     "stacks-and-queues": { "status": "not-started", "tier": 2 },
     "trees-and-graphs": { "status": "not-started", "tier": 1 },
@@ -24,5 +24,5 @@
   "last_session": "2026-08-03",
   "last_context_pct": null,
   "session_count": 1,
-  "next_up": "Problem 1.4 Palindrome Permutation (or 1.5 One Away) — continue Arrays & Strings, then Linked Lists"
+  "next_up": "Linked Lists (Ch 2) - 2.1 Remove Dups"
 }
