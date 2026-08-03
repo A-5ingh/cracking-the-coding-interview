@@ -59,3 +59,8 @@ class Node:
 - Check headstart completion AFTER the loop (`if k != 0: return None`), NOT inside on `kth.next` (that breaks valid k==length, since last node's next is legitimately null).
 - Convention: k=1 = last → `if k <= 0: return None` covers 0 and negatives. Confirm 0-vs-1-indexed k with interviewer.
 - O(n) time, O(1) space.
+
+## REVISION REFERENCE — Delete Middle Node (2.3)
+- Given ONLY the node (no head, no prev) → **node-absorption:** copy `node.next.value` into node, unlink next (`node.next = node.next.next`). O(1).
+- Fails on TAIL (no next to steal; no prev). Problem excludes first+last.
+- Pattern: "become the next node."
