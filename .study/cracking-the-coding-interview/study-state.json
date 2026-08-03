@@ -6,7 +6,7 @@
     "big-o": { "status": "quizzed", "tier": 1 },
     "technical-questions-strategy": { "status": "not-started", "tier": 1 },
     "arrays-and-strings": { "status": "quizzed", "tier": 1 },
-    "linked-lists": { "status": "not-started", "tier": 1 },
+    "linked-lists": { "status": "notes", "tier": 1 },
     "stacks-and-queues": { "status": "not-started", "tier": 2 },
     "trees-and-graphs": { "status": "not-started", "tier": 1 },
     "recursion-and-dp": { "status": "not-started", "tier": 1 },
