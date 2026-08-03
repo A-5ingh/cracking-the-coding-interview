@@ -92,6 +92,16 @@
 - Copy version = O(n²) space; in-place = **O(1)**. Time O(n²).
 - Python: `a, b = b, a` tuple swap; `row.reverse()`.
 
+## 1.8 Zero Matrix
+- O(m+n) version: `rows`/`cols` **sets** of indices → scan, zero flagged rows, zero flagged cols. O(m·n) time.
+- **O(1) trick: first row + first col = marker scratch space.**
+  - Interior zero at (r,c), r≥1,c≥1 → `ma[r][0]=0` (row flag), `ma[0][c]=0` (col flag).
+  - Zero interior rows/cols from markers (r≥1, c≥1 only).
+  - **Zero first row/col LAST** (they hold the markers).
+- Two booleans `row0_has_zeros` / `col0_has_zeros` — **independent, never nest** (first-col-only zeros get skipped otherwise).
+- Don't write into marker row/col while reading them (pass pollutes its own markers → over-zero).
+- Pattern: **matrix as its own scratch space.**
+
 ---
 
 ## Quick lookup
