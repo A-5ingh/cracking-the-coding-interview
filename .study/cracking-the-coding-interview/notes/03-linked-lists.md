@@ -69,5 +69,7 @@ class Node:
 - **Loose partition:** all < x before all ≥ x. Order within sides free. 5 is NOT a pivot boundary.
 - **Head stays, tail walks:** two lists, each needs head + tail (4 pointers). First append sets head=tail; later `tail.next=p; tail=p`.
 - **Edge case:** if one side empty → return the other.
-- Two-list stable = O(n) time, O(n) space. Book reuses nodes (node.next=null) → O(1) space. Unstable head/tail-growing variant also O(1).
+- **Complexity check (learner stated correctly):** O(n) time, O(n) space (copies nodes).
+- Two-list stable = O(n) time, O(n) space. Book reuses nodes (`next=node.next; node.next=null`) → O(1) space. Unstable head/tail-growing variant also O(1).
+- **Naming lesson (book comparison):** `tail`/`tail2` are ambiguous → book's `beforeEnd`/`afterEnd`/`beforeStart`/`afterStart` are self-documenting. The one cleanup worth taking.
 - Pattern: **split into two lists by a predicate, then merge.**
