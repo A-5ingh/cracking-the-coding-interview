@@ -5,13 +5,13 @@
 
 ## Where we are
 - **Current unit:** Linked Lists (Ch 2, Tier 1) — in progress
-- **Last completed:** Problem 2.3 Delete Middle Node (session 3) — node-absorption trick, O(1)
-- **Next up (resume):** 2.4 Partition (two lists, less/greater), then 2.5 Sum Lists, 2.6 Palindrome, 2.7 Intersection, 2.8 Loop Detection.
+- **Last completed:** Problem 2.4 Partition (session 4) — 9/9 pass, head-stays-tail-walks pattern
+- **Next up (resume):** 2.5 Sum Lists (digit-by-digit + carry), 2.6 Palindrome, 2.7 Intersection, 2.8 Loop Detection.
 
 ## Mastered so far
 - **Big O (quizzed, Tier 1 complete):** loop complexity, recursive runtimes O(branches^depth), space = recursion depth, tree-depth trap, amortized O(1) ArrayList, existence≠counts.
 - **Chapter 1 complete (all 9):** Check Permutation (sort/count), Is Unique (brute/set/bits), Palindrome Permutation (≤1 odd), One Away (two-pointer 1 shift), String Compression (runs + early exit), URLify (edit backwards), Rotate Matrix (transpose+reverse), Zero Matrix (first row/col markers), String Rotation (s1+s1).
-- **Linked Lists (2.1–2.3):** Remove Dups (buffer + no-buffer); Kth-to-Last (offset technique); Delete Middle (node-absorption).
+- **Linked Lists (2.1–2.4):** Remove Dups (buffer + no-buffer); Kth-to-Last (offset technique); Delete Middle (node-absorption); Partition (head-stays-tail-walks, two-list split).
 - **Patterns owned:** frequency-count/multiset, bit-vector set, odd-count parity (XOR), two-pointer-with-shift, lookahead run-detection, edit-backwards, transpose+reverse, matrix-as-scratch-space, substring-in-doubled-string, two-pointer-walk-with-prev, offset-technique, node-absorption.
 
 ## Revision points (from quiz misses)

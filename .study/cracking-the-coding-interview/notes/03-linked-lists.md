@@ -64,3 +64,10 @@ class Node:
 - Given ONLY the node (no head, no prev) → **node-absorption:** copy `node.next.value` into node, unlink next (`node.next = node.next.next`). O(1).
 - Fails on TAIL (no next to steal; no prev). Problem excludes first+last.
 - Pattern: "become the next node."
+
+## REVISION REFERENCE — Partition (2.4)
+- **Loose partition:** all < x before all ≥ x. Order within sides free. 5 is NOT a pivot boundary.
+- **Head stays, tail walks:** two lists, each needs head + tail (4 pointers). First append sets head=tail; later `tail.next=p; tail=p`.
+- **Edge case:** if one side empty → return the other.
+- Two-list stable = O(n) time, O(n) space. Book reuses nodes (node.next=null) → O(1) space. Unstable head/tail-growing variant also O(1).
+- Pattern: **split into two lists by a predicate, then merge.**
