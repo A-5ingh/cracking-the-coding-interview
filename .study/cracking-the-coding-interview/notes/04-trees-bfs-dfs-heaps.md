@@ -39,6 +39,31 @@ def levelOrder(root):
 - **Space: O(n)** worst case — queue = **widest level** (~n/2 for bushy tree), NOT depth
 - Key line: `level_size = len(line)` captured before serving groups by level
 
+## Graphs — vs trees
+- **Graph** = nodes + edges, **cycles possible**; tree = graph with no cycles
+- **From scratch mental model:**
+  - Graph = dots (nodes) + lines (edges)
+  - **Directed** = arrows (one-way); **undirected** = both ways → write each edge **twice** in code
+  - In code = **dict**: `graph[node]` → list of nodes its arrows point to (O(1))
+  - Nodes are unique (dict keys); "travel" = `graph[current]` → next options
+  - Alternatives: list-of-lists when nodes are ints `0..n-1` (common in LeetCode)
+- The ONLY code difference in BFS/DFS: **`visited` set** (mark when enqueued)
+  - Without it: multiple paths → **duplicate visits**; true cycle → **infinite loop**
+- Representations:
+  - **Adjacency list** (default): `dict[node] -> [neighbors]` — O(1) neighbor lookup
+  - Adjacency matrix: n×n booleans; slower for sparse graphs (scan all n per node)
+- BFS graph skeleton:
+  ```python
+  q = deque([start]); visited = {start}
+  while q:
+      node = q.popleft()
+      for nxt in graph[node]:
+          if nxt not in visited:
+              visited.add(nxt); q.append(nxt)
+  ```
+- **Mark visited at ENQUEUE time**, not dequeue — else same node enqueued twice
+- Time O(V+E), space O(V) — every node+edge touched once
+
 ## Heaps + heapq
 - **Min-heap** = complete binary tree, every parent ≤ children; **root = min always**
 - NOT FIFO, NOT sorted — just "root is min". `h[0]` is min in O(1) no matter what's pushed
